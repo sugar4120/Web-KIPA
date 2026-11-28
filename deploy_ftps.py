@@ -65,7 +65,7 @@ def public_files(directory):
     return sorted(files, key=lambda p: (
         3 if p.relative_to(root).as_posix() == '.htaccess'
         else 2 if p.name == '.htaccess'
-        else 1 if p.suffix in {'.html', '.php'}
+        else 1 if p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.mp4', '.ico'}
         else 0,
         p.relative_to(root).as_posix(),
     ))
