@@ -1901,154 +1901,199 @@
         <div class="rounded-3xl uyf-planner-bg p-5 sm:p-8 text-white shadow-2xl space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 class="font-phudu text-xl sm:text-2xl font-extrabold text-[#FFF017]">TRẢI NGHIỆM KIPA GLOBAL STUDY PLANNER NGAY</h3>
-                    <p class="text-xs sm:text-sm text-sky-100">Nhập 4 thông tin cơ bản bên dưới — nhận ngay bảng phân tích lộ trình &amp; dự toán cá nhân hóa.</p>
+                    <h3 class="font-phudu text-xl sm:text-2xl font-extrabold text-[#FFF017]">TRẢI NGHIỆM KIPA GLOBAL STUDY PLANNER – TÍNH CHI PHÍ THỰC TẾ</h3>
+                    <p class="text-xs sm:text-sm text-sky-100">Chọn thông tin hồ sơ bên dưới — hệ thống tự động chấm điểm phù hợp 4 quốc gia, săn học bổng và cộng trừ dự toán từng khoản VNĐ theo thời gian thực.</p>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold w-fit">100% Miễn phí</span>
+                <span id="uyf-plan-live-badge" class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-xs font-bold w-fit">● Tính toán trực tiếp</span>
             </div>
 
-            <!-- Input Row -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 6 Interactive Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                    <label for="uyf-plan-gpa" class="block text-xs font-bold text-sky-200 mb-1.5">Học lực THPT (GPA)</label>
+                    <label for="uyf-plan-country" class="block text-xs font-bold text-sky-200 mb-1.5">1. Quốc gia muốn dự toán</label>
+                    <select id="uyf-plan-country" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
+                        <option value="auto" selected>✨ Để hệ thống tự đề xuất (Country Match)</option>
+                        <option value="kr">🇰🇷 Hàn Quốc</option>
+                        <option value="jp">🇯🇵 Nhật Bản</option>
+                        <option value="de">🇩🇪 Đức (Châu Âu)</option>
+                        <option value="au">🇦🇺 Úc (Australia)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="uyf-plan-level" class="block text-xs font-bold text-sky-200 mb-1.5">2. Hệ đào tạo / Bậc học</label>
+                    <select id="uyf-plan-level" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
+                        <option value="lang" selected>Hệ Tiếng dự bị → Lên Đại học (D4-1 / Trường tiếng)</option>
+                        <option value="highschool">Du học THPT (Visa D4-3 / Phổ thông)</option>
+                        <option value="uni">Vào thẳng Đại học / Cao đẳng (D2-2 / Cử nhân)</option>
+                        <option value="vocational">Du học Nghề chuyên sâu (Nghề kép / VET / Senmon)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="uyf-plan-gpa" class="block text-xs font-bold text-sky-200 mb-1.5">3. Học lực THPT (GPA)</label>
                     <select id="uyf-plan-gpa" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
-                        <option value="gioi">Giỏi (8.0 trở lên)</option>
-                        <option value="kha" selected>Khá (6.5 – 7.9)</option>
-                        <option value="tb">Trung bình – Khá (5.5 – 6.4)</option>
+                        <option value="9.0">Xuất sắc (8.5 – 10.0)</option>
+                        <option value="8.0">Giỏi (7.5 – 8.4)</option>
+                        <option value="7.0" selected>Khá (6.5 – 7.4)</option>
+                        <option value="6.0">Trung bình – Khá (5.5 – 6.4)</option>
                     </select>
                 </div>
                 <div>
-                    <label for="uyf-plan-lang" class="block text-xs font-bold text-sky-200 mb-1.5">Ngoại ngữ hiện tại</label>
+                    <label for="uyf-plan-lang" class="block text-xs font-bold text-sky-200 mb-1.5">4. Ngoại ngữ hiện tại</label>
                     <select id="uyf-plan-lang" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
-                        <option value="zero" selected>Mới bắt đầu (từ con số 0)</option>
-                        <option value="basic">Sơ cấp (TOPIK 1–2 / N5 / A2)</option>
-                        <option value="good">Khá (TOPIK 3+ / IELTS 5.5+ / B1)</option>
+                        <option value="zero" selected>Chưa biết (bắt đầu từ con số 0)</option>
+                        <option value="basic">Sơ cấp (TOPIK 1–2 / N5–N4 / A2 / IELTS 4.5)</option>
+                        <option value="good">Khá (TOPIK 3–4 / N3 / B1 / IELTS 5.5–6.0)</option>
+                        <option value="high">Giỏi (TOPIK 5–6 / N2 / B2 / IELTS 6.5+)</option>
                     </select>
                 </div>
                 <div>
-                    <label for="uyf-plan-major" class="block text-xs font-bold text-sky-200 mb-1.5">Nhóm ngành yêu thích</label>
+                    <label for="uyf-plan-major" class="block text-xs font-bold text-sky-200 mb-1.5">5. Nhóm ngành yêu thích</label>
                     <select id="uyf-plan-major" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
-                        <option value="kinh-te">Kinh tế – Truyền thông – Logistics</option>
-                        <option value="cong-nghe">Công nghệ thông tin – Kỹ thuật – Cơ khí</option>
-                        <option value="dich-vu">Làm đẹp – Du lịch – Nhà hàng Khách sạn</option>
-                        <option value="ngon-ngu">Ngôn ngữ – Sư phạm – Xã hội</option>
+                        <option value="kinh-te" selected>Kinh tế – Truyền thông – Logistics</option>
+                        <option value="cong-nghe">CNTT – Kỹ thuật – Bán dẫn – Cơ khí</option>
+                        <option value="dich-vu">Làm đẹp (K-Beauty) – Du lịch – Nhà hàng KS</option>
+                        <option value="y-duoc">Điều dưỡng – Chăm sóc sức khỏe</option>
+                        <option value="ngon-ngu">Ngôn ngữ – Giáo dục – Thiết kế</option>
                     </select>
                 </div>
                 <div>
-                    <label for="uyf-plan-budget" class="block text-xs font-bold text-sky-200 mb-1.5">Ngân sách chuẩn bị ban đầu</label>
+                    <label for="uyf-plan-budget" class="block text-xs font-bold text-sky-200 mb-1.5">6. Ngân sách chuẩn bị ban đầu</label>
                     <select id="uyf-plan-budget" class="w-full uyf-input-touch px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-semibold focus:outline-none">
-                        <option value="under180">Dưới 180 triệu VNĐ</option>
-                        <option value="180-260" selected>180 – 260 triệu VNĐ</option>
-                        <option value="260-450">260 – 450 triệu VNĐ</option>
-                        <option value="over450">Trên 450 triệu VNĐ</option>
+                        <option value="180">Tiết kiệm (tối đa ~180 triệu VNĐ)</option>
+                        <option value="240" selected>Phổ thông (180 – 260 triệu VNĐ)</option>
+                        <option value="350">Linh hoạt (260 – 420 triệu VNĐ)</option>
+                        <option value="550">Cao cấp (trên 420 triệu VNĐ)</option>
                     </select>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="window.uyfRunPlanner()"
-                        class="inline-flex items-center gap-2 bg-[#FFF017] hover:bg-yellow-300 text-[#081D36] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer">
-                    <i class="fa-solid fa-calculator"></i>
-                    <span>PHÂN TÍCH LỘ TRÌNH &amp; DỰ TOÁN CHI PHÍ</span>
-                </button>
-                <button type="button" onclick="window.uyfSyncPlannerToForm()"
-                        class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors cursor-pointer">
-                    <i class="fa-solid fa-arrows-rotate"></i>
-                    <span>Đồng bộ kết quả vào Form tư vấn 1-1</span>
-                </button>
+            <!-- Options & Action Buttons -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+                <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-sky-100 cursor-pointer">
+                    <input id="uyf-plan-bonus" type="checkbox" checked class="w-4 h-4 rounded text-[#FFF017]">
+                    <span>Áp dụng cơ hội <strong class="text-[#FFF017]">Thưởng 5.000.000đ</strong> sự kiện KIPA (khi đăng ký du học Hàn Quốc)</span>
+                </label>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="uyf-plan-calc-btn" onclick="window.uyfRunPlanner(true)"
+                            class="inline-flex items-center gap-2 bg-[#FFF017] hover:bg-amber-300 text-[#081D36] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>PHÂN TÍCH &amp; TÍNH DỰ TOÁN NGAY</span>
+                    </button>
+                    <button type="button" onclick="window.uyfSyncPlannerToForm()"
+                            class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/20 text-white border border-white/30 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors cursor-pointer">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Đồng bộ vào Form tư vấn 1-1</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Dynamic Planner Output -->
             <div id="uyf-planner-output" class="bg-white text-slate-800 rounded-2xl p-5 sm:p-6 space-y-6">
+                <!-- Status Feedback Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="text-xs sm:text-sm font-bold text-[#081D36]">
+                        <i class="fa-solid fa-wand-magic-sparkles text-[#0274BD] mr-1.5"></i>
+                        <span id="uyf-out-headline">Kết quả phân tích cá nhân hóa theo hồ sơ bạn chọn</span>
+                    </div>
+                    <span id="uyf-out-budget-fit" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Vừa tầm ngân sách gia đình</span>
+                </div>
+
+                <!-- Modules 1, 2, 3 -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 space-y-1.5">
+                    <!-- 1. Country Match -->
+                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 space-y-2.5">
                         <div class="text-[11px] font-extrabold uppercase text-[#0274BD]">1. Country Match đề xuất</div>
-                        <div id="uyf-out-country" class="font-phudu text-xl font-extrabold text-[#081D36]">🇰🇷 Hàn Quốc (Phù hợp 94%)</div>
-                        <p id="uyf-out-country-note" class="text-xs text-slate-600">Chi phí hợp lý, đào tạo tiếng Hàn từ con số 0 tại KIPA, nhiều học bổng cho học sinh THPT.</p>
+                        <div id="uyf-out-country" class="font-phudu text-xl font-extrabold text-[#081D36]">🇰🇷 Hàn Quốc (Phù hợp 95%)</div>
+                        <p id="uyf-out-country-note" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <div id="uyf-out-match-bars" class="space-y-1.5 pt-1 text-[11px]"></div>
                     </div>
-                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+
+                    <!-- 2. Scholarship Finder -->
+                    <div class="rounded-xl bg-amber-50 border border-amber-300 p-4 space-y-2">
                         <div class="text-[11px] font-extrabold uppercase text-amber-800">2. Scholarship Finder</div>
-                        <div id="uyf-out-scholarship" class="font-phudu text-lg font-extrabold text-[#081D36]">Học bổng 30% – 50% + Thưởng 5TR</div>
-                        <p id="uyf-out-scholarship-note" class="text-xs text-slate-600">Học bổng đầu vào theo GPA/TOPIK hoặc học bổng THPT D4-3; cơ hội nhận thưởng 5.000.000đ tại KIPA.</p>
+                        <div id="uyf-out-scholarship" class="font-phudu text-lg font-extrabold text-[#081D36]"></div>
+                        <div id="uyf-out-scholarship-saving" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold"></div>
+                        <p id="uyf-out-scholarship-note" class="text-xs text-slate-600 leading-relaxed"></p>
                     </div>
-                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-1.5">
-                        <div class="text-[11px] font-extrabold uppercase text-emerald-800">3. Program Match</div>
-                        <div id="uyf-out-program" class="font-phudu text-lg font-extrabold text-[#081D36]">Hệ Tiếng D4-1 → Đại học D2</div>
-                        <p id="uyf-out-program-note" class="text-xs text-slate-600">Học tiếng tại KIPA 4–6 tháng → sang Hàn học tiếng 1 năm → lên chuyên ngành Kinh tế / Truyền thông.</p>
+
+                    <!-- 3. Program Match -->
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase text-emerald-800">3. Program Match &amp; Lộ trình</div>
+                        <div id="uyf-out-program" class="font-phudu text-lg font-extrabold text-[#081D36]"></div>
+                        <div id="uyf-out-prep" class="text-xs font-bold text-[#0274BD]"></div>
+                        <p id="uyf-out-program-note" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <p id="uyf-out-schools" class="text-[11px] text-slate-600 bg-white rounded-lg p-2 border border-emerald-100"></p>
                     </div>
                 </div>
 
-                <!-- 4. Cost Estimator -->
-                <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+                <!-- 4. Real Itemized Cost Estimator -->
+                <div class="rounded-2xl border-2 border-slate-200 p-4 sm:p-5 space-y-4 bg-slate-50/70">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 class="font-phudu text-base font-extrabold text-[#081D36]"><i class="fa-solid fa-coins text-amber-500 mr-1.5"></i> 4. Cost Estimator – Dự toán tham khảo minh bạch</h4>
-                        <span id="uyf-out-total" class="px-3 py-1 rounded-full bg-[#081D36] text-[#FFF017] text-xs font-extrabold w-fit">Dự kiến ban đầu: ~190 – 230 triệu VNĐ</span>
-                    </div>
-                    <div id="uyf-out-cost-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                            <div class="text-slate-500">Học phí năm đầu</div>
-                            <div class="font-extrabold text-[#081D36] text-sm mt-0.5">~95 – 120 triệu</div>
+                        <div>
+                            <h4 class="font-phudu text-base sm:text-lg font-extrabold text-[#081D36]">
+                                <i class="fa-solid fa-coins text-amber-500 mr-1.5"></i> 4. Cost Estimator – Bảng dự toán chi tiết từng khoản (VNĐ)
+                            </h4>
+                            <p id="uyf-out-cost-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
                         </div>
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                            <div class="text-slate-500">Ký túc xá (6 tháng)</div>
-                            <div class="font-extrabold text-[#081D36] text-sm mt-0.5">~22 – 32 triệu</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                            <div class="text-slate-500">Hồ sơ, dịch thuật, Visa</div>
-                            <div class="font-extrabold text-[#081D36] text-sm mt-0.5">~35 – 45 triệu</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                            <div class="text-slate-500">Vé máy bay &amp; ổn định</div>
-                            <div class="font-extrabold text-[#081D36] text-sm mt-0.5">~15 – 20 triệu</div>
+                        <div class="bg-[#081D36] text-white rounded-xl px-4 py-2.5 text-right shrink-0">
+                            <div class="text-[10px] uppercase tracking-wider text-sky-200 font-bold">Tổng cần chuẩn bị ban đầu</div>
+                            <div id="uyf-out-total" class="font-phudu text-xl sm:text-2xl font-black text-[#FFF017]">202.000.000 đ</div>
                         </div>
                     </div>
-                    <p class="text-[11px] text-slate-500 italic">* Số liệu dự toán mang tính tham khảo theo mức trung bình thực tế. KIPA công khai chi tiết từng khoản trong hợp đồng trước khi đăng ký, cam kết không phát sinh phí ẩn.</p>
+
+                    <!-- Itemized Breakdown Table -->
+                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                        <table class="w-full text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-600 text-[11px] uppercase">
+                                <tr>
+                                    <th class="px-4 py-2.5 text-left font-extrabold">Khoản mục chi phí ban đầu</th>
+                                    <th class="px-4 py-2.5 text-left font-extrabold hidden sm:table-cell">Ghi chú minh bạch</th>
+                                    <th class="px-4 py-2.5 text-right font-extrabold">Ước tính (VNĐ)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="uyf-out-cost-rows" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cashflow & Part-time income helper -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-xl bg-white border border-slate-200 p-3.5 flex items-start gap-2.5">
+                            <i class="fa-solid fa-briefcase text-[#0274BD] text-base mt-0.5"></i>
+                            <div>
+                                <div class="font-extrabold text-[#081D36]">Thu nhập làm thêm / Trợ cấp thực hành dự kiến</div>
+                                <div id="uyf-out-income" class="text-slate-600 mt-0.5"></div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-white border border-slate-200 p-3.5 flex items-start gap-2.5">
+                            <i class="fa-solid fa-file-shield text-emerald-600 text-base mt-0.5"></i>
+                            <div>
+                                <div class="font-extrabold text-[#081D36]">Cam kết minh bạch KIPA Việt Hàn</div>
+                                <div class="text-slate-600 mt-0.5">Mọi khoản thu đều ghi rõ trong hợp đồng trước khi nộp hồ sơ, không phát sinh chi phí ẩn.</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- 5. Global Comparison Table -->
+                <!-- 5. Dynamic Global Comparison Table -->
                 <div class="space-y-2.5">
-                    <h4 class="font-phudu text-base font-extrabold text-[#081D36]"><i class="fa-solid fa-scale-balanced text-[#0274BD] mr-1.5"></i> 5. Global Comparison – So sánh nhanh các quốc gia</h4>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 class="font-phudu text-base font-extrabold text-[#081D36]"><i class="fa-solid fa-scale-balanced text-[#0274BD] mr-1.5"></i> 5. Global Comparison – So sánh trực tiếp 4 quốc gia theo hồ sơ của bạn</h4>
+                        <span class="text-[11px] text-slate-500">Bấm "Chọn nước này" ở từng dòng để xem bảng tính chi tiết</span>
+                    </div>
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
                         <table class="w-full text-left text-xs uyf-table-min">
                             <thead class="bg-slate-100 text-[#081D36] font-extrabold">
                                 <tr>
                                     <th class="px-3.5 py-2.5">Quốc gia</th>
-                                    <th class="px-3.5 py-2.5">Chuẩn bị ban đầu</th>
-                                    <th class="px-3.5 py-2.5">Ngoại ngữ đầu vào</th>
+                                    <th class="px-3.5 py-2.5">Độ phù hợp</th>
+                                    <th class="px-3.5 py-2.5">Dự toán sau học bổng</th>
                                     <th class="px-3.5 py-2.5">Học bổng / Hỗ trợ</th>
                                     <th class="px-3.5 py-2.5">Cơ hội sau học</th>
+                                    <th class="px-3.5 py-2.5 text-right">Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 text-slate-700">
-                                <tr class="bg-blue-50/50">
-                                    <td class="px-3.5 py-2.5 font-extrabold text-[#0274BD]">🇰🇷 Hàn Quốc</td>
-                                    <td class="px-3.5 py-2.5 font-semibold">180 – 240 triệu</td>
-                                    <td class="px-3.5 py-2.5">Từ con số 0 (học 4–6 tháng)</td>
-                                    <td class="px-3.5 py-2.5">30–100% + D4-3 + Thưởng 5TR</td>
-                                    <td class="px-3.5 py-2.5">Chuyển đổi Visa E7, tập đoàn Hàn</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3.5 py-2.5 font-extrabold text-[#081D36]">🇯🇵 Nhật Bản</td>
-                                    <td class="px-3.5 py-2.5 font-semibold">170 – 230 triệu</td>
-                                    <td class="px-3.5 py-2.5">Từ con số 0 (N5)</td>
-                                    <td class="px-3.5 py-2.5">Học bổng báo / trường tiếng</td>
-                                    <td class="px-3.5 py-2.5">Kỹ sư, Tokutei Gino lâu dài</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3.5 py-2.5 font-extrabold text-[#081D36]">🇩🇪 Đức (Nghề kép)</td>
-                                    <td class="px-3.5 py-2.5 font-semibold">190 – 260 triệu</td>
-                                    <td class="px-3.5 py-2.5">Tiếng Đức B1 (8–12 tháng)</td>
-                                    <td class="px-3.5 py-2.5">Miễn 100% học phí + lương thực hành</td>
-                                    <td class="px-3.5 py-2.5">Định cư khối Schengen sau 5 năm</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-3.5 py-2.5 font-extrabold text-[#081D36]">🇦🇺 Úc (VET / ĐH)</td>
-                                    <td class="px-3.5 py-2.5 font-semibold">350 – 550+ triệu</td>
-                                    <td class="px-3.5 py-2.5">IELTS 5.5 – 6.0+</td>
-                                    <td class="px-3.5 py-2.5">Học bổng 15–50% tùy trường</td>
-                                    <td class="px-3.5 py-2.5">Visa 485 làm việc &amp; định cư tay nghề</td>
-                                </tr>
-                            </tbody>
+                            <tbody id="uyf-comparison-rows" class="divide-y divide-slate-100 text-slate-700"></tbody>
                         </table>
                     </div>
                 </div>
@@ -2800,6 +2845,15 @@
         if (sumC) sumC.textContent = uyfState.selectedCountries.length ? uyfState.selectedCountries.join(', ') : 'Chưa chọn';
         if (uyfState.selectedCountries.length > 0) {
             uyfState.completedStations.add(2);
+            const mapCode = { 'Hàn Quốc': 'kr', 'Nhật Bản': 'jp', 'Đức / Châu Âu': 'de', 'Úc': 'au' };
+            const lastSelected = uyfState.selectedCountries[uyfState.selectedCountries.length - 1];
+            const planSel = document.getElementById('uyf-plan-country');
+            if (planSel && mapCode[lastSelected]) {
+                planSel.value = mapCode[lastSelected];
+            }
+        }
+        if (typeof window.uyfRunPlanner === 'function') {
+            window.uyfRunPlanner(false);
         }
         updateProgress();
     };
@@ -3033,69 +3087,446 @@
         });
     }
 
-    // 7. KIPA Global Study Planner Logic
-    window.uyfRunPlanner = function () {
-        const gpa = document.getElementById('uyf-plan-gpa').value;
-        const lang = document.getElementById('uyf-plan-lang').value;
-        const major = document.getElementById('uyf-plan-major').value;
-        const budget = document.getElementById('uyf-plan-budget').value;
+    // 7. KIPA Global Study Planner - Real Mathematical Engine
+    function formatVND(millions) {
+        const rounded = Math.round(millions * 10) / 10;
+        const vnd = Math.round(rounded * 1000000);
+        return vnd.toLocaleString('vi-VN') + ' đ';
+    }
 
-        let country = '🇰🇷 Hàn Quốc (Phù hợp 95%)';
-        let countryNote = 'Tối ưu ngân sách gia đình, đào tạo tiếng Hàn từ con số 0 tại KIPA và nhiều học bổng trường đối tác.';
-        let scholarship = gpa === 'gioi' ? 'Học bổng 50% – 100% + Thưởng 5TR' : 'Học bổng 30% – 50% + Thưởng 5TR';
-        let schNote = 'Ưu tiên xét học bổng D4-3 THPT hoặc học bổng năng lực TOPIK khi lên chuyên ngành đại học.';
-        let program = lang === 'good' ? 'Vào thẳng Đại học (Visa D2-2)' : 'Hệ Tiếng D4-1 → Chuyên ngành D2';
-        let progNote = 'Lộ trình học tiếng 4–6 tháng tại KIPA + chọn trường top phù hợp ngành bạn yêu thích.';
-        let totalText = 'Dự kiến ban đầu: ~190 – 235 triệu VNĐ';
-        let costs = ['~95 – 120 triệu', '~22 – 32 triệu', '~35 – 45 triệu', '~15 – 20 triệu'];
+    const countryModels = {
+        kr: {
+            code: 'kr',
+            flag: '🇰🇷',
+            name: 'Hàn Quốc',
+            baseTuition: { lang: 105, highschool: 92, uni: 130, vocational: 96 },
+            dorm6m: { low: 20, mid: 26, high: 34 },
+            living3m: 22,
+            visaDocs: 36,
+            flightPrep: 18,
+            income: 'Làm thêm hợp pháp sau 6 tháng: ~18 – 26 triệu VNĐ/tháng (đủ tự trang trải sinh hoạt phí & tiết kiệm học phí kỳ sau).',
+            career: 'Chuyển đổi Visa kỹ sư E7, làm việc tại tập đoàn Hàn Quốc (Samsung, LG, Hyundai...) hoặc về nước lương cao.',
+            schoolsByMajor: {
+                'kinh-te': 'ĐH Konkuk, ĐH Seokyeong, ĐH Dong-A, ĐH Chung-Ang',
+                'cong-nghe': 'ĐH Hanyang, ĐH Yeungnam, ĐH Inha, ĐH Quốc gia Busan',
+                'dich-vu': 'ĐH Seokyeong (Top 1 K-Beauty), ĐH Kyonggi, ĐH Youngsan',
+                'y-duoc': 'ĐH Gachon, ĐH Daegu Haany, ĐH Keimyung',
+                'ngon-ngu': 'ĐH Ngoại ngữ Hankuk, ĐH Kyung Hee, ĐH Chungnam'
+            }
+        },
+        jp: {
+            code: 'jp',
+            flag: '🇯🇵',
+            name: 'Nhật Bản',
+            baseTuition: { lang: 118, highschool: 125, uni: 145, vocational: 122 },
+            dorm6m: { low: 24, mid: 30, high: 38 },
+            living3m: 24,
+            visaDocs: 34,
+            flightPrep: 19,
+            income: 'Làm thêm hợp pháp ngay sau khi nhập cảnh (tối đa 28h/tuần): ~19 – 28 triệu VNĐ/tháng.',
+            career: 'Lên Đại học/Senmon, chuyển đổi Visa Kỹ sư hoặc Tokutei Gino làm việc lâu dài tại Nhật.',
+            schoolsByMajor: {
+                'kinh-te': 'Trường Nhật ngữ Tokyo, ĐH Kinh tế Nhật Bản, ĐH Toyo',
+                'cong-nghe': 'Học viện Nhật ngữ Yoshida, ĐH Công nghệ Tokyo, Senmon IT',
+                'dich-vu': 'Trường Nhật ngữ JCLI, Cao đẳng Du lịch & Khách sạn Tokyo',
+                'y-duoc': 'Học bổng Điều dưỡng Nhật Bản, ĐH Y tế Phúc lợi Quốc tế',
+                'ngon-ngu': 'Trường Nhật ngữ Lakis, ĐH Ngoại ngữ Tokyo'
+            }
+        },
+        de: {
+            code: 'de',
+            flag: '🇩🇪',
+            name: 'Đức (Châu Âu)',
+            baseTuition: { lang: 65, highschool: 110, uni: 18, vocational: 0 },
+            dorm6m: { low: 34, mid: 42, high: 52 },
+            living3m: 28,
+            visaDocs: 48,
+            flightPrep: 34,
+            income: 'Du học nghề kép hưởng lương thực hành ngay năm 1: ~25 – 34 triệu VNĐ/tháng (tự chủ 100% sinh hoạt).',
+            career: 'Ký hợp đồng lao động chính thức tại Đức, hưởng quyền lợi định cư lâu dài khối Schengen sau 5 năm.',
+            schoolsByMajor: {
+                'kinh-te': 'Hệ Nghề Kép Logistics – Quản trị Nhà hàng, ĐH Công lập Đức',
+                'cong-nghe': 'Nghề Kép Cơ điện tử – Ô tô – CNTT (Tập đoàn Đức), TU München',
+                'dich-vu': 'Nghề Kép Nhà hàng – Khách sạn – Đầu bếp tại Berlin/Munich',
+                'y-duoc': 'Nghề Kép Điều dưỡng (miễn 100% học phí + lương thực hành cao)',
+                'ngon-ngu': 'Dự bị Đại học Studienkolleg & ĐH Công lập miễn học phí'
+            }
+        },
+        au: {
+            code: 'au',
+            flag: '🇦🇺',
+            name: 'Úc (Australia)',
+            baseTuition: { lang: 175, highschool: 240, uni: 340, vocational: 195 },
+            dorm6m: { low: 62, mid: 78, high: 95 },
+            living3m: 42,
+            visaDocs: 45,
+            flightPrep: 28,
+            income: 'Làm thêm hợp pháp 48h/2 tuần trong kỳ học & toàn thời gian kỳ nghỉ: ~35 – 50 triệu VNĐ/tháng.',
+            career: 'Xin Visa 485 ở lại làm việc 2–4 năm sau tốt nghiệp, rộng mở lộ trình định cư tay nghề.',
+            schoolsByMajor: {
+                'kinh-te': 'ĐH Macquarie, ĐH Deakin, Hệ TAFE Queensland / NSW',
+                'cong-nghe': 'ĐH UTS Sydney, ĐH RMIT Melbourne, ĐH Griffith',
+                'dich-vu': 'Hệ VET/TAFE Quản trị Khách sạn – Đầu bếp (ưu tiên định cư)',
+                'y-duoc': 'ĐH Monash, ĐH Curtin, ĐH South Australia (Điều dưỡng)',
+                'ngon-ngu': 'ĐH Queensland, ĐH Western Sydney, Học viện Anh ngữ Úc'
+            }
+        }
+    };
 
-        if (budget === 'over450' && lang === 'good') {
-            country = '🇦🇺 Úc hoặc 🇰🇷 Hàn Quốc Top đầu (Phù hợp 93%)';
-            countryNote = 'Ngân sách và ngoại ngữ vững cho phép bạn chọn Cử nhân/VET tại Úc hoặc Đại học Top Sky tại Hàn Quốc.';
-            scholarship = 'Học bổng 20% – 50% (Úc / Hàn)';
-            schNote = 'Hồ sơ nổi bật dễ đạt học bổng giảm học phí ngay năm đầu.';
-            program = 'Cử nhân Quốc tế / VET (Úc) hoặc D2-2 (Hàn)';
-            progNote = 'Tập trung nâng cao năng lực học thuật và lộ trình việc làm sau tốt nghiệp.';
-            totalText = 'Dự kiến ban đầu: ~380 – 520 triệu VNĐ (Úc)';
-            costs = ['~240 – 340 triệu', '~60 – 85 triệu', '~45 – 60 triệu', '~25 – 35 triệu'];
-        } else if (budget === 'under180') {
-            country = '🇰🇷 Hàn Quốc (D4-1/D4-3) hoặc 🇯🇵 Nhật Bản (Phù hợp 92%)';
-            countryNote = 'Phù hợp ngân sách tiết kiệm, ưu tiên trường học phí hợp lý tại khu vực ngoài Seoul hoặc chương trình học bổng.';
-            scholarship = 'Học bổng D4-3 / Giảm học phí + Thưởng 5TR';
-            schNote = 'Tận dụng chính sách thưởng 5.000.000đ tại KIPA và học bổng đầu vào để tối ưu chi phí.';
-            program = 'Hệ Tiếng tiết kiệm → Cao đẳng / Đại học';
-            progNote = 'Học tiếng vững từ nhóm Zalo miễn phí KIPA để sớm đạt TOPIK 3 nhận học bổng.';
-            totalText = 'Dự kiến ban đầu: ~165 – 195 triệu VNĐ';
-            costs = ['~80 – 100 triệu', '~20 – 26 triệu', '~35 – 42 triệu', '~14 – 18 triệu'];
-        } else if (major === 'cong-nghe' && budget === '260-450') {
-            country = '🇰🇷 Hàn Quốc (E7) hoặc 🇩🇪 Đức Nghề Kép (Phù hợp 94%)';
-            countryNote = 'Ngành Kỹ thuật – Công nghệ đang khát nhân lực tại cả Hàn Quốc và Đức với thu nhập sau tốt nghiệp rất cao.';
-            scholarship = 'Miễn học phí nghề (Đức) / Học bổng 50% (Hàn)';
-            schNote = 'Được hưởng trợ cấp thực hành tại Đức hoặc chuyển đổi Visa kỹ sư E7 tại Hàn Quốc.';
-            program = 'Đại học Kỹ thuật (Hàn) / Du học nghề kép (Đức)';
-            progNote = 'Kết hợp đào tạo ngoại ngữ bài bản tại KIPA và lộ trình việc làm bền vững.';
-            totalText = 'Dự kiến ban đầu: ~210 – 265 triệu VNĐ';
-            costs = ['~0 – 115 triệu', '~25 – 35 triệu', '~40 – 55 triệu', '~18 – 25 triệu'];
+    function computeCountryPlan(code, inputs) {
+        const m = countryModels[code];
+        const gpa = parseFloat(inputs.gpa);
+        const budget = parseFloat(inputs.budget);
+        const lang = inputs.lang;
+        const level = inputs.level;
+        const major = inputs.major;
+
+        // 1. Base tuition adjusted slightly by budget tier (regional vs metro campus)
+        let tuition = m.baseTuition[level] !== undefined ? m.baseTuition[level] : m.baseTuition.lang;
+        const tierKey = budget <= 180 ? 'low' : (budget >= 420 ? 'high' : 'mid');
+        if (tuition > 0) {
+            if (tierKey === 'low') tuition = Math.round(tuition * 0.88);
+            if (tierKey === 'high') tuition = Math.round(tuition * 1.12);
         }
 
-        document.getElementById('uyf-out-country').textContent = country;
-        document.getElementById('uyf-out-country-note').textContent = countryNote;
-        document.getElementById('uyf-out-scholarship').textContent = scholarship;
-        document.getElementById('uyf-out-scholarship-note').textContent = schNote;
-        document.getElementById('uyf-out-program').textContent = program;
-        document.getElementById('uyf-out-program-note').textContent = progNote;
-        document.getElementById('uyf-out-total').textContent = totalText;
+        // 2. Scholarship % calculation based on real GPA + Language + Program + Country
+        let schPct = 0;
+        let schLabel = 'Hỗ trợ chuẩn đầu vào';
+        let schNote = '';
 
-        const costCards = document.querySelectorAll('#uyf-out-cost-grid .font-extrabold');
-        costCards.forEach(function (el, idx) {
-            if (costs[idx]) el.textContent = costs[idx];
+        if (code === 'kr') {
+            if (level === 'highschool') {
+                schPct = gpa >= 8.0 ? 50 : (gpa >= 7.0 ? 35 : 25);
+                schLabel = 'Học bổng THPT D4-3 (' + schPct + '% học phí)';
+                schNote = 'Học sinh THPT nhận ưu đãi học bổng D4-3 + phụ huynh theo dõi sát qua nhóm Zalo Dual-Care.';
+            } else if (level === 'uni') {
+                if (gpa >= 8.5 && (lang === 'good' || lang === 'high')) schPct = 70;
+                else if (gpa >= 8.0 || lang === 'high') schPct = 50;
+                else if (gpa >= 7.0 || lang === 'good') schPct = 35;
+                else schPct = 20;
+                schLabel = 'Học bổng Đại học Hàn Quốc (' + schPct + '%)';
+                schNote = 'Xét trực tiếp theo GPA THPT & chứng chỉ TOPIK (có thể đạt 70–100% khi có TOPIK 4–6).';
+            } else {
+                schPct = gpa >= 8.5 ? 30 : (gpa >= 7.5 ? 20 : (lang !== 'zero' ? 15 : 10));
+                schLabel = 'Học bổng đầu vào & chuyển tiếp (' + schPct + '%)';
+                schNote = 'Giảm học phí kỳ đầu tại trường đối tác KIPA và mở học bổng 30–100% khi lên chuyên ngành D2.';
+            }
+        } else if (code === 'jp') {
+            schPct = gpa >= 8.5 && (lang === 'good' || lang === 'high') ? 40 : (gpa >= 7.5 ? 25 : 15);
+            schLabel = 'Học bổng Trường / Khuyến học Nhật (' + schPct + '%)';
+            schNote = 'Hỗ trợ giảm học phí đầu vào hoặc học bổng chuyên cần/JLPT khi sang Nhật.';
+        } else if (code === 'de') {
+            if (level === 'vocational' || level === 'uni') {
+                schPct = 100;
+                schLabel = level === 'vocational' ? 'Miễn 100% học phí + Lương nghề' : 'Miễn 100% học phí ĐH Công lập';
+                schNote = level === 'vocational'
+                    ? 'Không đóng học phí đào tạo nghề, nhận trợ cấp ~25–34 triệu/tháng ngay từ năm đầu.'
+                    : 'Các trường Đại học công lập Đức miễn học phí, chỉ đóng phí học kỳ nhỏ.';
+            } else {
+                schPct = gpa >= 8.0 ? 20 : 10;
+                schLabel = 'Hỗ trợ khóa tiếng Đức (' + schPct + '%)';
+                schNote = 'Hoàn thành tiếng Đức B1 để chuyển sang hệ nghề kép miễn 100% học phí.';
+            }
+        } else if (code === 'au') {
+            schPct = gpa >= 8.5 && (lang === 'good' || lang === 'high') ? 35 : (gpa >= 7.5 ? 20 : 10);
+            schLabel = 'Học bổng Quốc tế Úc (' + schPct + '%)';
+            schNote = 'Xét học bổng tự động theo GPA THPT và điểm IELTS tại các trường đối tác Úc.';
+        }
+
+        const schSaving = tuition > 0 ? Math.round((tuition * schPct / 100) * 10) / 10 : 0;
+        const netTuition = Math.max(0, Math.round((tuition - schSaving) * 10) / 10);
+        const dorm = m.dorm6m[tierKey];
+        const living = m.living3m;
+        const visaDocs = m.visaDocs;
+        const flightPrep = m.flightPrep + (lang === 'zero' ? 6 : (lang === 'basic' ? 3 : 0));
+        const kipaBonus = (code === 'kr' && inputs.applyBonus) ? 5 : 0;
+
+        const total = Math.max(0, Math.round((netTuition + dorm + living + visaDocs + flightPrep - kipaBonus) * 10) / 10);
+
+        // 3. Real Match Score (0 - 98%)
+        let score = 70;
+        if (total <= budget + 15) score += 16;
+        else if (total <= budget + 60) score += 5;
+        else score -= 18;
+
+        if (code === 'kr') {
+            score += 8;
+            if (lang === 'zero' || lang === 'basic') score += 4;
+            if (major === 'dich-vu' || major === 'kinh-te' || major === 'cong-nghe') score += 3;
+        }
+        if (code === 'jp') {
+            if (major === 'cong-nghe' || major === 'y-duoc') score += 6;
+            if (lang === 'zero' || lang === 'basic') score += 3;
+        }
+        if (code === 'de') {
+            if (level === 'vocational') score += 14;
+            if (major === 'y-duoc' || major === 'cong-nghe' || major === 'dich-vu') score += 7;
+            if (lang === 'zero') score -= 4;
+        }
+        if (code === 'au') {
+            if (budget >= 350) score += 12;
+            if (lang === 'good' || lang === 'high') score += 10;
+            else score -= 10;
+        }
+        if (gpa >= 8.0) score += 3;
+        if (uyfState.selectedCountries.some(function (c) { return c.indexOf(m.name.split(' ')[0]) !== -1; })) {
+            score += 5;
+        }
+        score = Math.max(52, Math.min(98, Math.round(score)));
+
+        // 4. Program & Prep timeline
+        const levelNames = {
+            kr: {
+                lang: 'Hệ Tiếng D4-1 → Chuyên ngành Đại học D2',
+                highschool: 'Du học THPT Hàn Quốc (Visa D4-3)',
+                uni: 'Vào thẳng Đại học chính quy (Visa D2-2)',
+                vocational: 'Cao đẳng Nghề & Chuyển đổi Kỹ sư (D2-1 / E7)'
+            },
+            jp: {
+                lang: 'Trường Nhật ngữ → Đại học / Senmon',
+                highschool: 'Du học THPT Nhật Bản',
+                uni: 'Đại học chính quy Nhật Bản',
+                vocational: 'Trường Nghề Senmon (Kỹ năng thực hành)'
+            },
+            de: {
+                lang: 'Khóa Tiếng Đức B1 → Nghề Kép / Đại học',
+                highschool: 'Dự bị Phổ thông & Studienkolleg Đức',
+                uni: 'Đại học Công lập Đức (Miễn học phí)',
+                vocational: 'Du học Nghề Kép Đức (Miễn học phí + Hưởng lương)'
+            },
+            au: {
+                lang: 'Anh ngữ Học thuật → Cao đẳng / Đại học Úc',
+                highschool: 'Du học THPT Úc (Lớp 10–12)',
+                uni: 'Cử nhân Đại học Úc (Visa 500)',
+                vocational: 'Du học Nghề VET / TAFE Úc'
+            }
+        };
+
+        const prepTime = code === 'de'
+            ? (lang === 'good' || lang === 'high' ? '3 – 5 tháng hoàn tất hồ sơ & bay' : '8 – 12 tháng học tiếng Đức B1 tại VN')
+            : code === 'au'
+                ? (lang === 'good' || lang === 'high' ? '3 – 4 tháng làm hồ sơ & xin Visa 500' : '5 – 8 tháng luyện IELTS đạt chuẩn')
+                : (lang === 'good' || lang === 'high' ? '2 – 4 tháng hoàn tất hồ sơ nhập học' : '4 – 6 tháng đào tạo ngoại ngữ nền tảng tại KIPA');
+
+        const progNote = code === 'kr'
+            ? 'Học tiếng Hàn bài bản tại KIPA, ghép trường đối tác phù hợp năng lực GPA ' + gpa.toFixed(1) + ' và hỗ trợ sau bay tại văn phòng Seoul.'
+            : code === 'de'
+                ? 'Đào tạo tiếng Đức chuẩn B1, kết nối doanh nghiệp ký hợp đồng nghề kép hưởng lương và hỗ trợ thủ tục chứng minh tài chính.'
+                : code === 'au'
+                    ? 'Lộ trình học thuật chuẩn quốc tế, tối ưu hồ sơ GTE/GS xin Visa 500 và tư vấn ngành thuộc danh sách ưu tiên tay nghề.'
+                    : 'Đào tạo tiếng Nhật chuẩn N5–N4, phỏng vấn trực tiếp với trường Nhật ngữ/Senmon uy tín và hỗ trợ việc làm thêm hợp pháp.';
+
+        return {
+            code: code,
+            flag: m.flag,
+            name: m.name,
+            score: score,
+            tuition: tuition,
+            schPct: schPct,
+            schSaving: schSaving,
+            netTuition: netTuition,
+            schLabel: schLabel,
+            schNote: schNote,
+            dorm: dorm,
+            living: living,
+            visaDocs: visaDocs,
+            flightPrep: flightPrep,
+            kipaBonus: kipaBonus,
+            total: total,
+            programName: levelNames[code][level],
+            prepTime: prepTime,
+            progNote: progNote,
+            schools: m.schoolsByMajor[major] || m.schoolsByMajor['kinh-te'],
+            income: m.income,
+            career: m.career
+        };
+    }
+
+    window.uyfSelectPlannerCountry = function (code) {
+        const sel = document.getElementById('uyf-plan-country');
+        if (sel) sel.value = code;
+        window.uyfRunPlanner(true);
+    };
+
+    window.uyfRunPlanner = function (highlight) {
+        const countrySel = document.getElementById('uyf-plan-country');
+        const levelSel = document.getElementById('uyf-plan-level');
+        const gpaSel = document.getElementById('uyf-plan-gpa');
+        const langSel = document.getElementById('uyf-plan-lang');
+        const majorSel = document.getElementById('uyf-plan-major');
+        const budgetSel = document.getElementById('uyf-plan-budget');
+        const bonusEl = document.getElementById('uyf-plan-bonus');
+        if (!countrySel || !levelSel || !gpaSel || !langSel || !majorSel || !budgetSel) return;
+
+        const inputs = {
+            country: countrySel.value,
+            level: levelSel.value,
+            gpa: gpaSel.value,
+            lang: langSel.value,
+            major: majorSel.value,
+            budget: budgetSel.value,
+            applyBonus: bonusEl ? bonusEl.checked : true
+        };
+
+        const allPlans = ['kr', 'jp', 'de', 'au'].map(function (c) {
+            return computeCountryPlan(c, inputs);
+        });
+        const sortedByScore = allPlans.slice().sort(function (a, b) { return b.score - a.score; });
+        const activePlan = inputs.country === 'auto'
+            ? sortedByScore[0]
+            : (allPlans.find(function (p) { return p.code === inputs.country; }) || sortedByScore[0]);
+
+        const budgetNum = parseFloat(inputs.budget);
+        const diff = Math.round((activePlan.total - budgetNum) * 10) / 10;
+
+        // Headline & Budget Fit badge
+        document.getElementById('uyf-out-headline').textContent =
+            'Dự toán cho ' + activePlan.flag + ' ' + activePlan.name + ' • ' + activePlan.programName;
+
+        const fitEl = document.getElementById('uyf-out-budget-fit');
+        if (diff <= 15) {
+            fitEl.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+            fitEl.textContent = '✓ Vừa tầm ngân sách gia đình (' + formatVND(activePlan.total) + ')';
+        } else {
+            fitEl.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold';
+            fitEl.textContent = '⚠ Cao hơn ngân sách ~' + formatVND(diff) + ' — nên săn học bổng hoặc chọn Hàn/Đức';
+        }
+
+        // Module 1: Country Match
+        document.getElementById('uyf-out-country').textContent =
+            activePlan.flag + ' ' + activePlan.name + ' (Phù hợp ' + activePlan.score + '%)';
+        document.getElementById('uyf-out-country-note').textContent =
+            inputs.country === 'auto'
+                ? 'Đề xuất tốt nhất dựa trên GPA ' + parseFloat(inputs.gpa).toFixed(1) + ', ngoại ngữ & ngân sách bạn chọn.'
+                : 'Đang xem dự toán chi tiết theo quốc gia bạn chỉ định (điểm tương thích hồ sơ: ' + activePlan.score + '%).';
+
+        const barsBox = document.getElementById('uyf-out-match-bars');
+        barsBox.innerHTML = '';
+        sortedByScore.forEach(function (p) {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'w-full text-left space-y-1 p-1.5 rounded-lg transition-colors cursor-pointer ' +
+                (p.code === activePlan.code ? 'bg-white border border-blue-300 shadow-xs' : 'hover:bg-white/60');
+            row.addEventListener('click', function () { window.uyfSelectPlannerCountry(p.code); });
+            row.innerHTML =
+                '<div class="flex items-center justify-between font-bold text-slate-700">' +
+                '<span>' + p.flag + ' ' + p.name + '</span>' +
+                '<span class="text-[#0274BD]">' + p.score + '%</span>' +
+                '</div>' +
+                '<div class="w-full h-1.5 rounded-full bg-blue-100 overflow-hidden">' +
+                '<div class="h-full rounded-full ' + (p.code === activePlan.code ? 'bg-[#0274BD]' : 'bg-sky-400') + '" style="width:' + p.score + '%"></div>' +
+                '</div>';
+            barsBox.appendChild(row);
         });
 
-        uyfState.plannerSummary = country + ' | ' + totalText;
+        // Module 2: Scholarship Finder
+        document.getElementById('uyf-out-scholarship').textContent = activePlan.schLabel;
+        document.getElementById('uyf-out-scholarship-saving').textContent =
+            activePlan.schSaving > 0
+                ? 'Tiết kiệm dự kiến: -' + formatVND(activePlan.schSaving) + (activePlan.kipaBonus > 0 ? ' + Thưởng 5TR' : '')
+                : (activePlan.code === 'de' && activePlan.tuition === 0 ? 'Miễn 100% học phí đào tạo nghề' : (activePlan.kipaBonus > 0 ? 'Ưu đãi sự kiện: -5.000.000 đ' : 'Xét hỗ trợ trực tiếp tại KIPA'));
+        document.getElementById('uyf-out-scholarship-note').textContent = activePlan.schNote;
+
+        // Module 3: Program Match
+        document.getElementById('uyf-out-program').textContent = activePlan.programName;
+        document.getElementById('uyf-out-prep').textContent = '⏱ Thời gian chuẩn bị: ' + activePlan.prepTime;
+        document.getElementById('uyf-out-program-note').textContent = activePlan.progNote;
+        document.getElementById('uyf-out-schools').innerHTML = '<strong>Trường / Chương trình gợi ý:</strong> ' + activePlan.schools;
+
+        // Module 4: Real Cost Estimator Table
+        document.getElementById('uyf-out-total').textContent = formatVND(activePlan.total);
+        document.getElementById('uyf-out-cost-subtitle').textContent =
+            'Tính cho ' + activePlan.flag + ' ' + activePlan.name + ' • ' + activePlan.programName + ' • Học lực GPA ' + parseFloat(inputs.gpa).toFixed(1);
+
+        const rows = [
+            { label: '1. Học phí gốc năm đầu', note: activePlan.tuition === 0 ? 'Chương trình nghề kép miễn học phí' : 'Theo mức học phí trung bình trường đối tác', val: formatVND(activePlan.tuition), cls: 'text-[#081D36]' }
+        ];
+        if (activePlan.schSaving > 0) {
+            rows.push({ label: '2. Trừ Học bổng dự kiến (' + activePlan.schPct + '%)', note: 'Ước tính theo GPA & ngoại ngữ hiện tại', val: '- ' + formatVND(activePlan.schSaving), cls: 'text-emerald-700' });
+        }
+        rows.push(
+            { label: 'Ký túc xá / Nhà ở (6 tháng đầu)', note: 'Ổn định chỗ ở an toàn ngay khi nhập cảnh', val: formatVND(activePlan.dorm), cls: 'text-[#081D36]' },
+            { label: 'Sinh hoạt phí dự phòng (3 tháng đầu)', note: 'Ăn uống, đi lại, điện thoại thời gian mới sang', val: formatVND(activePlan.living), cls: 'text-[#081D36]' },
+            { label: 'Hồ sơ, dịch thuật, công chứng & Visa', note: 'Trọn gói xử lý hồ sơ & phỏng vấn đại sứ quán', val: formatVND(activePlan.visaDocs), cls: 'text-[#081D36]' },
+            { label: 'Vé máy bay, bảo hiểm & đào tạo ngoại ngữ VN', note: inputs.lang === 'zero' ? 'Gồm khóa ngoại ngữ từ con số 0' : 'Đã rút ngắn nhờ có nền tảng ngoại ngữ', val: formatVND(activePlan.flightPrep), cls: 'text-[#081D36]' }
+        );
+        if (activePlan.kipaBonus > 0) {
+            rows.push({ label: 'Ưu đãi Thưởng sự kiện KIPA Việt Hàn', note: 'Áp dụng khi đăng ký du học Hàn Quốc theo chính sách', val: '- ' + formatVND(activePlan.kipaBonus), cls: 'text-[#EC1E1B]' });
+        }
+
+        const tbody = document.getElementById('uyf-out-cost-rows');
+        tbody.innerHTML = '';
+        rows.forEach(function (r) {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td class="px-4 py-2.5 font-semibold text-slate-800">' + r.label + '</td>' +
+                '<td class="px-4 py-2.5 text-slate-500 hidden sm:table-cell">' + r.note + '</td>' +
+                '<td class="px-4 py-2.5 text-right font-extrabold whitespace-nowrap ' + r.cls + '">' + r.val + '</td>';
+            tbody.appendChild(tr);
+        });
+
+        // Total Summary Row
+        const trTotal = document.createElement('tr');
+        trTotal.className = 'bg-blue-50 font-extrabold';
+        trTotal.innerHTML =
+            '<td class="px-4 py-3 text-[#081D36]">TỔNG KHOẢN CẦN CHUẨN BỊ BAN ĐẦU (ƯỚC TÍNH)</td>' +
+            '<td class="px-4 py-3 text-[#0274BD] text-xs hidden sm:table-cell">Đã trừ học bổng &amp; ưu đãi áp dụng</td>' +
+            '<td class="px-4 py-3 text-right text-base text-[#0274BD] whitespace-nowrap">' + formatVND(activePlan.total) + '</td>';
+        tbody.appendChild(trTotal);
+
+        document.getElementById('uyf-out-income').textContent = activePlan.income;
+
+        // Module 5: Dynamic Global Comparison Table
+        const compBody = document.getElementById('uyf-comparison-rows');
+        compBody.innerHTML = '';
+        sortedByScore.forEach(function (p, index) {
+            const tr = document.createElement('tr');
+            tr.className = p.code === activePlan.code ? 'bg-blue-50' : '';
+            tr.innerHTML =
+                '<td class="px-3.5 py-2.5 font-extrabold ' + (p.code === activePlan.code ? 'text-[#0274BD]' : 'text-[#081D36]') + '">' +
+                    p.flag + ' ' + p.name + (index === 0 ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#FFF017] text-[#081D36] text-[10px]">TOP 1</span>' : '') +
+                '</td>' +
+                '<td class="px-3.5 py-2.5 font-extrabold text-[#0274BD]">' + p.score + '%</td>' +
+                '<td class="px-3.5 py-2.5 font-extrabold text-[#081D36] whitespace-nowrap">' + formatVND(p.total) + '</td>' +
+                '<td class="px-3.5 py-2.5">' + p.schLabel + '</td>' +
+                '<td class="px-3.5 py-2.5">' + p.career + '</td>' +
+                '<td class="px-3.5 py-2.5 text-right">' +
+                    '<button type="button" data-select-country="' + p.code + '" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ' +
+                    (p.code === activePlan.code ? 'bg-[#0274BD] text-white' : 'bg-slate-100 hover:bg-blue-100 text-[#081D36]') + '">' +
+                    (p.code === activePlan.code ? 'Đang xem ✓' : 'Xem dự toán') +
+                    '</button>' +
+                '</td>';
+            const btn = tr.querySelector('[data-select-country]');
+            if (btn) {
+                btn.addEventListener('click', function () { window.uyfSelectPlannerCountry(p.code); });
+            }
+            compBody.appendChild(tr);
+        });
+
+        // Update state & live badge
+        uyfState.plannerSummary = activePlan.name + ' (' + activePlan.score + '%) | ' + activePlan.programName + ' | Dự toán: ' + formatVND(activePlan.total);
         const sumP = document.getElementById('uyf-sum-planner');
-        if (sumP) sumP.textContent = country.split('(')[0].trim();
+        if (sumP) sumP.textContent = activePlan.flag + ' ' + activePlan.name + ' • ' + formatVND(activePlan.total);
         syncHiddenSummary();
+
+        const liveBadge = document.getElementById('uyf-plan-live-badge');
+        if (liveBadge && highlight) {
+            liveBadge.textContent = '✓ Đã tính lại: ' + formatVND(activePlan.total);
+            const outEl = document.getElementById('uyf-planner-output');
+            if (outEl) outEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
     };
+
+    // Auto-recalculate live whenever any planner select/checkbox changes
+    document.addEventListener('DOMContentLoaded', function () {
+        ['uyf-plan-country', 'uyf-plan-level', 'uyf-plan-gpa', 'uyf-plan-lang', 'uyf-plan-major', 'uyf-plan-budget', 'uyf-plan-bonus'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('change', function () { window.uyfRunPlanner(false); });
+            }
+        });
+        window.uyfRunPlanner(false);
+    });
 
     window.uyfSyncPlannerToForm = function () {
         if (!uyfState.plannerSummary) {
