@@ -1019,6 +1019,29 @@
         border-color: #0274BD;
         box-shadow: 0 4px 12px -4px rgba(2, 116, 189, 0.25);
     }
+    .uyf-fb-thumb {
+        position: relative;
+        height: 196px;
+        width: 100%;
+        overflow: hidden;
+        background-color: #081D36;
+    }
+    .uyf-fb-play {
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 29, 54, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+    .uyf-fb-card:hover .uyf-fb-play {
+        background: rgba(8, 29, 54, 0.12);
+    }
+    dialog#uyf-feedback-modal::backdrop {
+        background: rgba(8, 29, 54, 0.78);
+        backdrop-filter: blur(4px);
+    }
 </style>
 
 <!-- ========================================================= -->
@@ -2471,6 +2494,159 @@
 </section>
 
 <!-- ========================================================= -->
+<!-- 6C. FEEDBACK HỌC VIÊN & PHỤ HUYNH THỰC TẾ TẠI KIPA        -->
+<!-- ========================================================= -->
+<section id="uyf-feedback" class="py-12 lg:py-16 bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-star"></i> Người thật – Việc thật – Video phỏng vấn thực tế
+                </span>
+                <h2 class="font-phudu text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#081D36]">
+                    FEEDBACK <span class="text-[#0274BD]">HỌC VIÊN</span> &amp; <span class="text-[#EC1E1B]">PHỤ HUYNH</span> KIPA
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Lắng nghe chia sẻ chân thực từ các bạn học sinh THPT đạt học bổng 100% và phụ huynh đã đồng hành cùng KIPA Việt Hàn.
+                </p>
+            </div>
+            <a href="/cau-chuyen-hoc-vien/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-[#0274BD] text-[#0274BD] hover:text-white font-bold text-xs sm:text-sm transition-colors shrink-0 w-fit">
+                <span>Xem thêm câu chuyện học viên</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+        <!-- 4 Real Video Testimonial Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Nguyễn Thảo Chi -->
+            <button type="button" onclick="window.uyfOpenFeedbackVideo('Nguyễn Thảo Chi – Học bổng 100% D4-3', 'Du học sinh cấp 3 hệ D4-3 bay kỳ Xuân 2025 – đạt học bổng 100% KIPA Việt Hàn × Chính phủ Hàn Quốc.', 'zJjAjevrirc')"
+                    class="uyf-fb-card text-left bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:border-[#0274BD] hover:shadow-lg transition-all cursor-pointer flex flex-col">
+                <div class="uyf-fb-thumb">
+                    <img src="/assets/home/feedback-nguyen-thao-chi.jpg" alt="Feedback học viên Nguyễn Thảo Chi đạt học bổng 100% KIPA" class="w-full h-full object-cover object-center">
+                    <div class="uyf-fb-play">
+                        <span class="w-12 h-12 rounded-full bg-white text-[#EC1E1B] flex items-center justify-center shadow-xl">
+                            <i class="fa-solid fa-play text-base"></i>
+                        </span>
+                    </div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#EC1E1B] text-white text-[10px] font-extrabold shadow">Học bổng 100% D4-3</span>
+                </div>
+                <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1 text-amber-500 text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            "Từ con số 0 tiếng Hàn, được thầy cô KIPA kèm sát mỗi ngày nên em tự tin phỏng vấn và giành học bổng 100% kỳ Xuân 2025."
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-phudu text-sm font-extrabold text-[#081D36]">Nguyễn Thảo Chi</div>
+                            <div class="text-[11px] text-slate-500">DHS cấp 3 D4-3 • KIPA Việt Hàn</div>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#EC1E1B] shrink-0"><i class="fa-brands fa-youtube mr-1"></i>Xem</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Card 2: Nguyễn Minh Anh -->
+            <button type="button" onclick="window.uyfOpenFeedbackVideo('Nguyễn Minh Anh – Học bổng 100% D4-3', 'Học sinh cấp 3 hệ D4-3 đạt học bổng 100% xuất sắc – Bay kỳ Xuân 2025 tại KIPA Việt Hàn.', '2mlWS1WtS8c')"
+                    class="uyf-fb-card text-left bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:border-[#0274BD] hover:shadow-lg transition-all cursor-pointer flex flex-col">
+                <div class="uyf-fb-thumb">
+                    <img src="/assets/home/feedback-nguyen-minh-anh.jpg" alt="Feedback học viên Nguyễn Minh Anh đạt học bổng 100% D4-3 KIPA" class="w-full h-full object-cover object-center">
+                    <div class="uyf-fb-play">
+                        <span class="w-12 h-12 rounded-full bg-white text-[#EC1E1B] flex items-center justify-center shadow-xl">
+                            <i class="fa-solid fa-play text-base"></i>
+                        </span>
+                    </div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0274BD] text-white text-[10px] font-extrabold shadow">Học viên THPT D4-3</span>
+                </div>
+                <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1 text-amber-500 text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            "Học tại KIPA không chỉ có lộ trình rõ ràng mà còn được rèn tác phong, kỹ năng sống nên sang Hàn em hòa nhập rất nhanh."
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-phudu text-sm font-extrabold text-[#081D36]">Nguyễn Minh Anh</div>
+                            <div class="text-[11px] text-slate-500">DHS THPT Học bổng 100%</div>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#EC1E1B] shrink-0"><i class="fa-brands fa-youtube mr-1"></i>Xem</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Card 3: Mẹ Nguyễn Thảo Chi -->
+            <button type="button" onclick="window.uyfOpenFeedbackVideo('Phụ huynh em Nguyễn Thảo Chi', 'Chia sẻ xúc động của phụ huynh khi con đạt học bổng 100% du học Hàn Quốc D4-3 – Bay kỳ Xuân 2025.', 'cRcMYogM2Ko')"
+                    class="uyf-fb-card text-left bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:border-[#0274BD] hover:shadow-lg transition-all cursor-pointer flex flex-col">
+                <div class="uyf-fb-thumb">
+                    <img src="/assets/home/feedback-me-thao-chi.jpg" alt="Feedback Mẹ học viên Nguyễn Thảo Chi về KIPA Việt Hàn" class="w-full h-full object-cover object-center">
+                    <div class="uyf-fb-play">
+                        <span class="w-12 h-12 rounded-full bg-white text-[#EC1E1B] flex items-center justify-center shadow-xl">
+                            <i class="fa-solid fa-play text-base"></i>
+                        </span>
+                    </div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow">Phụ huynh chia sẻ</span>
+                </div>
+                <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1 text-amber-500 text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            "Ban đầu gia đình cũng lo con đi xa, nhưng KIPA minh bạch mọi chi phí và cập nhật hình ảnh con học mỗi tuần nên mẹ hoàn toàn an tâm."
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-phudu text-sm font-extrabold text-[#081D36]">Mẹ em Nguyễn Thảo Chi</div>
+                            <div class="text-[11px] text-slate-500">Phụ huynh DHS Kỳ Xuân 2025</div>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#EC1E1B] shrink-0"><i class="fa-brands fa-youtube mr-1"></i>Xem</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Card 4: Phụ huynh Cao Thùy Lâm -->
+            <button type="button" onclick="window.uyfOpenFeedbackVideo('Phụ huynh em Cao Thùy Lâm', 'Cảm nhận tin tưởng và đồng hành cùng KIPA Việt Hàn khi con đạt học bổng 100% kỳ Xuân 2025.', 'ZQO7b-tLbIU')"
+                    class="uyf-fb-card text-left bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:border-[#0274BD] hover:shadow-lg transition-all cursor-pointer flex flex-col">
+                <div class="uyf-fb-thumb">
+                    <img src="/assets/home/feedback-ph-cao-thuy-anh.jpg" alt="Feedback Phụ huynh Cao Thùy Lâm tin tưởng KIPA Việt Hàn" class="w-full h-full object-cover object-center">
+                    <div class="uyf-fb-play">
+                        <span class="w-12 h-12 rounded-full bg-white text-[#EC1E1B] flex items-center justify-center shadow-xl">
+                            <i class="fa-solid fa-play text-base"></i>
+                        </span>
+                    </div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-600 text-white text-[10px] font-extrabold shadow">Phụ huynh tin tưởng</span>
+                </div>
+                <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1 text-amber-500 text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            "Điều gia đình quý nhất ở KIPA là tư vấn rất thật, không hứa suông, đồng hành tận tâm từ lúc làm hồ sơ đến khi con sang Hàn."
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-phudu text-sm font-extrabold text-[#081D36]">Phụ huynh Cao Thùy Lâm</div>
+                            <div class="text-[11px] text-slate-500">Phụ huynh DHS Học bổng 100%</div>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#EC1E1B] shrink-0"><i class="fa-brands fa-youtube mr-1"></i>Xem</span>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================= -->
 <!-- 7. QUÀ TẶNG ĐỘC QUYỀN KHI QUÉT MÃ QR HÔM NAY              -->
 <!-- ========================================================= -->
 <section id="uyf-qr-gift" class="py-12 lg:py-16 uyf-qr-bg text-white">
@@ -3095,6 +3271,32 @@
                     class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl cursor-pointer">
                 Đã hiểu
             </button>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="uyf-feedback-modal" aria-labelledby="uyf-fb-modal-title" class="rounded-3xl p-0 max-w-3xl uyf-dialog shadow-2xl border border-slate-700 overflow-hidden bg-[#081D36] text-white">
+    <div class="p-4 sm:p-5 flex items-center justify-between gap-3 border-b border-white/15">
+        <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017]">Video Feedback Thực Tế • KIPA Việt Hàn</div>
+            <h3 id="uyf-fb-modal-title" class="font-phudu text-base sm:text-lg font-extrabold text-white">Chia sẻ học viên KIPA</h3>
+        </div>
+        <button type="button" onclick="window.uyfCloseFeedbackVideo()" aria-label="Đóng video"
+                class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="p-4 sm:p-5 space-y-3">
+        <div class="uyf-video-frame">
+            <iframe id="uyf-fb-iframe" class="w-full h-full" title="Video Feedback Học viên KIPA" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <p id="uyf-fb-modal-desc" class="text-sky-100"></p>
+            <a id="uyf-fb-yt-link" href="https://youtu.be/zJjAjevrirc" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-[#FFF017] hover:underline font-bold shrink-0">
+                <i class="fa-brands fa-youtube"></i> Xem trên YouTube
+            </a>
         </div>
     </div>
 </dialog>
@@ -4166,6 +4368,39 @@
         });
         if (btn) btn.classList.add('is-active');
     };
+
+    // 11B. Feedback Video Modal Controls
+    window.uyfOpenFeedbackVideo = function (title, desc, vidId) {
+        const modal = document.getElementById('uyf-feedback-modal');
+        const iframe = document.getElementById('uyf-fb-iframe');
+        const titleEl = document.getElementById('uyf-fb-modal-title');
+        const descEl = document.getElementById('uyf-fb-modal-desc');
+        const ytLink = document.getElementById('uyf-fb-yt-link');
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        if (iframe) iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vidId) + '?rel=0&autoplay=1';
+        if (ytLink) ytLink.href = 'https://youtu.be/' + encodeURIComponent(vidId);
+        if (modal && typeof modal.showModal === 'function') {
+            modal.showModal();
+        }
+    };
+
+    window.uyfCloseFeedbackVideo = function () {
+        const modal = document.getElementById('uyf-feedback-modal');
+        const iframe = document.getElementById('uyf-fb-iframe');
+        if (iframe) iframe.removeAttribute('src');
+        if (modal && typeof modal.close === 'function') {
+            modal.close();
+        }
+    };
+
+    const fbModalEl = document.getElementById('uyf-feedback-modal');
+    if (fbModalEl) {
+        fbModalEl.addEventListener('close', function () {
+            const iframe = document.getElementById('uyf-fb-iframe');
+            if (iframe) iframe.removeAttribute('src');
+        });
+    }
 
     // 12. Back to top arrow button
     document.addEventListener('DOMContentLoaded', function () {
