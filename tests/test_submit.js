@@ -42,7 +42,8 @@ const { setTimeout: delay } = require('node:timers/promises');
             ['contact', '/lien-he/', { fullname: 'KIPA TEST', program: 'Du học', topics: ['Chi phí'], branch: 'Hải Phòng', message: 'Test' }],
             ['korean_course', '/tieng-han/', { name: 'KIPA TEST' }],
             ['labor', '/xuat-khau-lao-dong/', { fullname: 'KIPA TEST', birth_year: '2000' }],
-            ['partnership', '/hop-tac-quoc-te/', { organization: 'KIPA TEST', org_type: 'thpt', contact_name: 'KIPA TEST', email: 'test@example.invalid', cooperation_type: 'ngoai-ngu' }]
+            ['partnership', '/hop-tac-quoc-te/', { organization: 'KIPA TEST', org_type: 'thpt', contact_name: 'KIPA TEST', email: 'test@example.invalid', cooperation_type: 'ngoai-ngu' }],
+            ['unlock_future_event', '/hoi-thao-tu-van-du-hoc/', { name: 'KIPA TEST', audience: 'Học sinh THPT (Khối 12)', topics: ['Học tiếng Hàn miễn phí'] }]
         ];
         async function send(body, status, headers = {}) {
             const response = await fetch(url, {

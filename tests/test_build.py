@@ -155,7 +155,7 @@ class BuildTests(unittest.TestCase):
         ]
         self.assertCountEqual(urls, expected)
         self.assertEqual(len(urls), len(expected))
-        self.assertEqual(len(urls), 26)
+        self.assertEqual(len(urls), 27)
         for cfg in build.PAGES_CONFIG:
             html = (self.output / cfg['file']).read_text(encoding='utf-8')
             robots = 'noindex, follow' if cfg['slug'] in build.NOINDEX_SLUGS else 'index, follow'
@@ -187,6 +187,7 @@ class BuildTests(unittest.TestCase):
             'tieng-han.html': 'korean_course',
             'xuat-khau-lao-dong.html': 'labor',
             'hop-tac-quoc-te.html': 'partnership',
+            'hoi-thao-tu-van-du-hoc.html': 'unlock_future_event',
         }
         for filename, form_type in forms.items():
             with self.subTest(page=filename):
