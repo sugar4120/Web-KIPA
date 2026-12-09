@@ -1006,6 +1006,19 @@
         background: linear-gradient(135deg, #081D36 0%, #0d3262 60%, #0274BD 100%);
         border: 2px dashed #FFF017;
     }
+    .uyf-video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background-color: #000000;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    .uyf-vid-btn.is-active {
+        background-color: #eff6ff;
+        border-color: #0274BD;
+        box-shadow: 0 4px 12px -4px rgba(2, 116, 189, 0.25);
+    }
 </style>
 
 <!-- ========================================================= -->
@@ -2352,6 +2365,106 @@
                     </p>
                 </div>
                 <img src="/assets/du-hoc-han-quoc/students_seoul_thuc_te.jpg" alt="Du học sinh KIPA được đồng hành thực tế tại Seoul Hàn Quốc" class="w-full h-28 object-cover rounded-xl border border-slate-200">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================= -->
+<!-- 6B. VIDEO GIỚI THIỆU KIPA VIỆT HÀN                        -->
+<!-- ========================================================= -->
+<section id="uyf-intro-video" class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 text-[#EC1E1B] text-xs font-extrabold uppercase tracking-wider">
+                <i class="fa-brands fa-youtube"></i> Phóng sự &amp; Hình ảnh thực tế
+            </span>
+            <h2 class="font-phudu text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#081D36]">
+                VIDEO GIỚI THIỆU <span class="text-[#0274BD]">KIPA VIỆT HÀN</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600">
+                Nhìn tận mắt môi trường đào tạo, hoạt động hợp tác quốc tế và hành trình đồng hành cùng hàng nghìn học viên của KIPA Việt Hàn.
+            </p>
+        </div>
+
+        <!-- Video Player + Playlist Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Main 16:9 Video Player (8 cols) -->
+            <div class="lg:col-span-8 bg-[#081D36] rounded-3xl p-3 sm:p-4 shadow-2xl border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between px-2 text-xs">
+                    <span class="font-bold text-[#FFF017] flex items-center gap-2">
+                        <i class="fa-solid fa-play-circle"></i>
+                        <span id="uyf-video-title">KIPA Việt Hàn – Đến là bay (Video giới thiệu chính thức)</span>
+                    </span>
+                    <span class="text-sky-200 font-semibold hidden sm:inline">HD 1080p</span>
+                </div>
+                <div class="uyf-video-frame shadow-inner">
+                    <iframe id="uyf-video-iframe"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/CGz_FpIwjNk?rel=0"
+                            title="Video giới thiệu KIPA Việt Hàn – Đến là bay"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs">
+                    <span class="text-slate-300">Công ty TNHH Hợp tác Quốc tế KIPA Việt Hàn • MST: 0801391605</span>
+                    <a id="uyf-video-yt-link" href="https://youtu.be/CGz_FpIwjNk" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 text-[#FFF017] hover:underline font-bold">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>Mở xem trên YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Playlist & Key Highlights (4 cols) -->
+            <div class="lg:col-span-4 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 px-1">
+                    Chọn video thực tế KIPA:
+                </div>
+
+                <button type="button" onclick="window.uyfSwitchVideo('CGz_FpIwjNk', 'KIPA Việt Hàn – Đến là bay (Video giới thiệu chính thức)', this)"
+                        class="uyf-vid-btn is-active w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#0274BD] transition-all cursor-pointer flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#EC1E1B] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </span>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-[#EC1E1B]">Video 01 • Giới thiệu chính thức</span>
+                        <div class="font-bold text-sm text-[#081D36] mt-0.5">KIPA Việt Hàn – Đến là bay</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Tổng quan tầm nhìn, sứ mệnh, hệ thống đào tạo &amp; đối tác quốc tế.</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="window.uyfSwitchVideo('hz1X9eAvmV8', 'Một ngày tại KIPA Việt Hàn: Học tập – Đào tạo – Đồng hành', this)"
+                        class="uyf-vid-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#0274BD] transition-all cursor-pointer flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#0274BD] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </span>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-[#0274BD]">Video 02 • Đời sống học viên</span>
+                        <div class="font-bold text-sm text-[#081D36] mt-0.5">Một ngày tại KIPA Việt Hàn</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Không khí lớp học tiếng Hàn, rèn nề nếp và kết nối bạn bè.</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="window.uyfSwitchVideo('1zehiW1ufag', 'Tham quan Hệ thống Cơ sở vật chất & Ký túc xá KIPA', this)"
+                        class="uyf-vid-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#0274BD] transition-all cursor-pointer flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </span>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-emerald-700">Video 03 • Cơ sở vật chất</span>
+                        <div class="font-bold text-sm text-[#081D36] mt-0.5">Hệ thống Cơ sở &amp; Ký túc xá KIPA</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Phòng học hiện đại, không gian sinh hoạt tiện nghi cho học viên.</p>
+                    </div>
+                </button>
+
+                <a href="#uyf-register"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#081D36] hover:bg-[#0274BD] text-[#FFF017] hover:text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md transition-colors">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Đăng ký tham quan &amp; tư vấn 1-1</span>
+                </a>
             </div>
         </div>
     </div>
@@ -4040,7 +4153,21 @@
         } catch (err) {}
     };
 
-    // 11. Back to top arrow button
+    // 11. Video Showcase Switcher
+    window.uyfSwitchVideo = function (vidId, title, btn) {
+        const iframe = document.getElementById('uyf-video-iframe');
+        const titleEl = document.getElementById('uyf-video-title');
+        const ytLink = document.getElementById('uyf-video-yt-link');
+        if (iframe) iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vidId) + '?rel=0&autoplay=1';
+        if (titleEl) titleEl.textContent = title;
+        if (ytLink) ytLink.href = 'https://youtu.be/' + encodeURIComponent(vidId);
+        document.querySelectorAll('.uyf-vid-btn').forEach(function (b) {
+            b.classList.remove('is-active');
+        });
+        if (btn) btn.classList.add('is-active');
+    };
+
+    // 12. Back to top arrow button
     document.addEventListener('DOMContentLoaded', function () {
         const backToTopBtn = document.getElementById('uyf-back-to-top');
         if (!backToTopBtn) return;
