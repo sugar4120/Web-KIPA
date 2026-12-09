@@ -183,6 +183,13 @@ PAGES_CONFIG = [
         'keywords': 'Hoạt động KIPA Việt Hàn, sự kiện KIPA, hội thảo du học, tuyển sinh du học, đào tạo tiếng Hàn'
     },
     {
+        'file': 'hoi-thao-tu-van-du-hoc.html',
+        'slug': 'hoi-thao-tu-van-du-hoc',
+        'title': 'KIPA – Unlock Your Future | Hội Thảo Định Hướng Nghề Nghiệp & Tư Vấn Du Học',
+        'desc': 'Hội thảo Định hướng nghề nghiệp – Cơ hội học tập và phát triển tương lai dành cho học sinh THPT & phụ huynh. Trải nghiệm 5 trạm tương tác, KIPA Global Study Planner và nhận 6 đặc quyền.',
+        'keywords': 'hội thảo tư vấn du học, unlock your future kipa, định hướng nghề nghiệp thpt, du học hàn quốc kipa, tiếng hàn miễn phí'
+    },
+    {
         'file': 'dang-ky-tu-van.html',
         'slug': 'dang-ky-tu-van',
         'title': 'Đăng Ký Tư Vấn Du Học & Việc Làm Quốc Tế | KIPA Việt Hàn',

@@ -10,7 +10,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://api.qrserver.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'");
 kipa_admin_session();
 
 function kipa_admin_page(string $title, string $content): never
@@ -1456,8 +1456,12 @@ try {
         </div>';
     }
 
-    // Leads Tab Table
+    // Leads Tab Table + Hot Lead Scoring + School/UTM Stats
     $leadsRows = '';
+    $hotLeadsCount = 0;
+    $warmLeadsCount = 0;
+    $utmSchoolStats = [];
+
     foreach ($leads as $lead) {
         $details = json_decode($lead['details_json'], true);
         if (!is_array($details)) { $details = []; }
@@ -1466,23 +1470,98 @@ try {
         if ($lead['email'] !== null) {
             $contact .= '<br>' . kipa_h($lead['email']);
         }
-        $detailsText = [];
-        foreach ($details as $k => $val) {
-            $formatted = is_array($val) ? implode(', ', array_map('strval', $val)) : (string)$val;
-            $detailsText[] = (string)$k . ': ' . $formatted;
+
+        $utmSource = trim((string)($details['utm_source'] ?? ''));
+        $utmMedium = trim((string)($details['utm_medium'] ?? ''));
+        $utmCampaign = trim((string)($details['utm_campaign'] ?? ''));
+        $schoolName = trim((string)($details['school'] ?? ''));
+        $audienceVal = (string)($details['audience'] ?? '');
+        $stationSummary = trim((string)($details['station_summary'] ?? ''));
+        $notesVal = (string)($details['notes'] ?? '');
+        $topicsVal = isset($details['topics']) ? (is_array($details['topics']) ? implode(', ', array_map('strval', $details['topics'])) : (string)$details['topics']) : '';
+
+        $combinedSignals = mb_strtolower($stationSummary . ' ' . $notesVal . ' ' . $topicsVal . ' ' . $audienceVal . ' ' . $program, 'UTF-8');
+        $hasPlanner = str_contains($combinedSignals, 'study planner') || str_contains($combinedSignals, 'dự toán:');
+        $hasStation = str_contains($combinedSignals, 'trạm 01') || str_contains($combinedSignals, 'trạm 02') || str_contains($combinedSignals, 'trạm 04');
+        $isParent = str_contains($combinedSignals, 'phụ huynh');
+        $wantsStudyAbroad = str_contains($combinedSignals, 'du học');
+
+        if ($hasPlanner || $isParent || ($hasStation && $wantsStudyAbroad)) {
+            $tempKey = 'hot';
+            $tempLabel = '🔥 LEAD NÓNG';
+            $tempStyle = 'background:#fef2f2;color:#dc2626;border:1px solid #fecaca;';
+            $hotLeadsCount++;
+        } elseif ($hasStation || $lead['form_type'] === 'unlock_future_event' || $lead['form_type'] === 'consultation' || $lead['form_type'] === 'duhoc_consultation') {
+            $tempKey = 'warm';
+            $tempLabel = '⚡ LEAD ẤM';
+            $tempStyle = 'background:#fffbeb;color:#b45309;border:1px solid #fde68a;';
+            $warmLeadsCount++;
+        } else {
+            $tempKey = 'standard';
+            $tempLabel = '❄️ MỚI';
+            $tempStyle = 'background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;';
         }
 
-        $leadsRows .= '<tr>
+        $sourceBucket = $utmSource !== '' && $utmSource !== 'direct'
+            ? $utmSource
+            : ($schoolName !== '' ? $schoolName : '');
+        if ($sourceBucket !== '') {
+            if (!isset($utmSchoolStats[$sourceBucket])) {
+                $utmSchoolStats[$sourceBucket] = ['total' => 0, 'hot' => 0];
+            }
+            $utmSchoolStats[$sourceBucket]['total']++;
+            if ($tempKey === 'hot') {
+                $utmSchoolStats[$sourceBucket]['hot']++;
+            }
+        }
+
+        $detailsText = [];
+        foreach ($details as $k => $val) {
+            if (in_array((string)$k, ['utm_source', 'utm_medium', 'utm_campaign', 'station_summary'], true)) {
+                continue;
+            }
+            $formatted = is_array($val) ? implode(', ', array_map('strval', $val)) : (string)$val;
+            if (trim($formatted) !== '') {
+                $detailsText[] = (string)$k . ': ' . $formatted;
+            }
+        }
+
+        $sourceBadges = '<span class="badge-dept" style="background:#e0f2fe;color:#0369a1;">' . kipa_h($lead['form_type']) . '</span>';
+        if ($utmSource !== '' && $utmSource !== 'direct') {
+            $sourceBadges .= '<br><span class="badge-dept" style="margin-top:4px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">📍 ' . kipa_h($utmSource) . '</span>';
+        }
+        if ($schoolName !== '') {
+            $sourceBadges .= '<br><span style="font-size:11px;font-weight:700;color:#0f172a;">🏫 ' . kipa_h($schoolName) . '</span>';
+        }
+        if ($utmMedium !== '' && $utmMedium !== 'web') {
+            $sourceBadges .= '<br><span style="font-size:11px;color:#64748b;">Điểm quét: ' . kipa_h($utmMedium) . '</span>';
+        }
+        $sourceBadges .= '<br><span style="font-size:11px;color:#94a3b8;">' . kipa_h((string)$lead['source_page']) . '</span>';
+
+        $detailCellHtml = '';
+        if ($stationSummary !== '') {
+            $detailCellHtml .= '<div style="margin-bottom:6px;padding:6px 8px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11px;color:#1e3a8a;max-width:340px;"><strong>🧭 5 Trạm / Study Planner:</strong><br>' . kipa_h($stationSummary) . '</div>';
+        }
+        $detailCellHtml .= '<pre style="max-width:340px;font:11px monospace;white-space:pre-wrap;color:#334155;">' . kipa_h(implode("\n", $detailsText)) . '</pre>';
+
+        $rowSearchBlob = mb_strtolower(
+            $lead['contact_name'] . ' ' . $lead['phone'] . ' ' . (string)$lead['email'] . ' ' .
+            $program . ' ' . $utmSource . ' ' . $schoolName . ' ' . $stationSummary . ' ' . $topicsVal . ' ' . $notesVal,
+            'UTF-8'
+        );
+
+        $leadsRows .= '<tr class="lead-row" data-temp="' . $tempKey . '" data-utm="' . kipa_h($sourceBucket) . '" data-search="' . kipa_h($rowSearchBlob) . '" data-name="' . kipa_h($lead['contact_name']) . '" data-phone="' . kipa_h($lead['phone']) . '" data-school="' . kipa_h($schoolName !== '' ? $schoolName : $utmSource) . '" data-program="' . kipa_h($program) . '" data-summary="' . kipa_h($stationSummary !== '' ? $stationSummary : $topicsVal) . '" data-temp-label="' . kipa_h($tempLabel) . '" data-created="' . kipa_h($lead['created_at']) . '">
             <td>#' . (int)$lead['id'] . '</td>
             <td style="font-size:12px;color:#64748b;white-space:nowrap;">' . kipa_h($lead['created_at']) . '</td>
+            <td><span style="display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;' . $tempStyle . '">' . $tempLabel . '</span></td>
             <td>' . $contact . '</td>
-            <td><span class="badge-dept" style="background:#e0f2fe;color:#0369a1;">' . kipa_h($lead['form_type']) . '</span><br><span style="font-size:12px;color:#64748b;">' . kipa_h((string)$lead['source_page']) . '</span></td>
-            <td>' . kipa_h($program) . '</td>
-            <td><pre style="max-width:320px;font:11px monospace;white-space:pre-wrap;">' . kipa_h(implode("
-", $detailsText)) . '</pre></td>
+            <td>' . $sourceBadges . '</td>
+            <td style="font-size:12px;font-weight:600;color:#0f172a;">' . kipa_h($program) . '</td>
+            <td>' . $detailCellHtml . '</td>
             <td>' . kipa_admin_form_start('delete', $csrf) . '<input type="hidden" name="lead_id" value="' . (int)$lead['id'] . '"><button class="danger btn-sm" type="submit">Xóa</button></form></td>
         </tr>';
     }
+    arsort($utmSchoolStats);
 
     $paginationHtml = '';
     if ($totalPages > 1) {
@@ -2147,22 +2226,117 @@ try {
             </table>
         </div>';
     } else {
-        // Leads Table View
-        echo '<div class="table-card">
-            <div class="table-toolbar">
-                <div class="table-search">
-                    <span style="color:#94a3b8;">🔍</span>
-                    <input type="text" placeholder="Tìm theo tên, SĐT, trang nguồn..." onkeyup="filterLeadsTable(this.value)">
+        // Leads Table View + QR UTM School Generator + Hot Lead Analytics
+        $utmOptionsHtml = '<option value="">🏫 Tất cả Trường / Nguồn QR</option>';
+        $schoolPillsHtml = '';
+        foreach ($utmSchoolStats as $srcKey => $stData) {
+            $utmOptionsHtml .= '<option value="' . kipa_h($srcKey) . '">' . kipa_h($srcKey) . ' (' . $stData['total'] . ' Lead • ' . $stData['hot'] . ' Nóng)</option>';
+            $schoolPillsHtml .= '<button type="button" onclick="selectLeadSchoolFilter(\'' . kipa_h(addslashes($srcKey)) . '\')" style="padding:6px 12px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+                <span>📍 ' . kipa_h($srcKey) . '</span>
+                <span style="background:#0284c7;color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">' . $stData['total'] . '</span>
+                ' . ($stData['hot'] > 0 ? '<span style="background:#dc2626;color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">🔥 ' . $stData['hot'] . '</span>' : '') . '
+            </button>';
+        }
+
+        echo '<!-- QR UTM GENERATOR CHO TỪNG TRƯỜNG THPT -->
+        <div class="table-card" style="margin-bottom:20px;padding:20px;border:1px solid #bfdbfe;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                <div>
+                    <h2 style="font-size:17px;font-weight:800;color:#081d36;margin:0;">📱 Tạo Link &amp; Mã QR Hội thảo riêng cho từng Trường THPT</h2>
+                    <p style="font-size:12.5px;color:#475569;margin-top:3px;">Gõ tên trường → tự động gắn mã UTM theo dõi nguồn Lead &amp; tạo ảnh QR độ nét cao để chèn lên Slide / Standee / Voucher 5TR.</p>
                 </div>
+                <button type="button" class="btn-secondary" onclick="toggleQrBuilder()" id="btnToggleQrBuilder" style="padding:7px 14px;font-size:12px;">Thu gọn / Mở rộng</button>
+            </div>
+
+            <div id="qrBuilderBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start;">
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">1. Tên Trường THPT / Địa điểm sự kiện *</label>
+                        <input id="qrSchoolName" type="text" value="THPT Lê Hồng Phong" oninput="updateQrUtmBuilder()" placeholder="VD: THPT Lê Hồng Phong, THPT Ngô Quyền..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <div>
+                            <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">2. Vị trí đặt mã QR</label>
+                            <select id="qrMedium" onchange="updateQrUtmBuilder()" style="width:100%;padding:10px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                                <option value="slide_hoitruong">Slide màn hình hội trường</option>
+                                <option value="standee_checkin">Standee quầy Check-in</option>
+                                <option value="voucher_5tr">Thẻ cứng Voucher 5TR</option>
+                                <option value="offline">Phiếu khảo sát / Tờ rơi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">3. Mã chiến dịch (Campaign)</label>
+                            <input id="qrCampaign" type="text" value="unlock_your_future" oninput="updateQrUtmBuilder()" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">Link UTM tự động sinh ra:</label>
+                        <div style="display:flex;gap:8px;">
+                            <input id="qrGeneratedUrl" type="text" readonly style="flex:1;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-family:monospace;background:#f8fafc;color:#0369a1;">
+                            <button type="button" onclick="copyQrUtmUrl()" style="padding:9px 14px;background:#0274BD;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">📋 Copy</button>
+                        </div>
+                        <div id="qrCopyFeedback" style="font-size:11.5px;color:#059669;font-weight:700;margin-top:4px;min-height:16px;"></div>
+                    </div>
+                </div>
+
+                <div style="background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div id="qrPreviewTitle" style="font-size:13px;font-weight:800;color:#081d36;">QR SỰ KIỆN: THPT LÊ HỒNG PHONG</div>
+                    <img id="qrPreviewImg" src="" alt="Mã QR sự kiện KIPA theo trường THPT" style="width:170px;height:170px;border:1px solid #e2e8f0;border-radius:10px;padding:6px;background:#fff;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                        <a id="qrDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download="kipa-qr-event.png" style="padding:8px 14px;background:#081d36;color:#FFF017;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">📥 Mở / Tải ảnh QR PNG</a>
+                        <a id="qrTestLink" href="#" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">🔗 Mở test trang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOT LEAD SUMMARY + SCHOOL BREAKDOWN -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">
+                <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Tổng Lead trang này</div>
+                <div style="font-size:24px;font-weight:800;color:#081d36;margin-top:2px;">' . count($leads) . ' <span style="font-size:12px;color:#64748b;font-weight:600;">/ ' . $total . ' tổng</span></div>
+            </div>
+            <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:14px 16px;cursor:pointer;" onclick="quickFilterTemp(\'hot\')">
+                <div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;">🔥 Lead Nóng (Ưu tiên gọi ngay)</div>
+                <div style="font-size:24px;font-weight:800;color:#b91c1c;margin-top:2px;">' . $hotLeadsCount . '</div>
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;cursor:pointer;" onclick="quickFilterTemp(\'warm\')">
+                <div style="font-size:11px;font-weight:800;color:#b45309;text-transform:uppercase;">⚡ Lead Ấm (Mời học thử Zalo)</div>
+                <div style="font-size:24px;font-weight:800;color:#b45309;margin-top:2px;">' . $warmLeadsCount . '</div>
+            </div>
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px 16px;">
+                <div style="font-size:11px;font-weight:800;color:#15803d;text-transform:uppercase;">🏫 Số Trường / Nguồn QR ghi nhận</div>
+                <div style="font-size:24px;font-weight:800;color:#166534;margin-top:2px;">' . count($utmSchoolStats) . '</div>
+            </div>
+        </div>' . ($schoolPillsHtml !== '' ? '<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span style="font-size:12px;font-weight:700;color:#475569;">Lọc nhanh theo Trường / QR:</span><button type="button" onclick="selectLeadSchoolFilter(\'\')" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;">Tất cả</button>' . $schoolPillsHtml . '</div>' : '') . '
+
+        <div class="table-card">
+            <div class="table-toolbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1;">
+                    <div class="table-search" style="min-width:220px;">
+                        <span style="color:#94a3b8;">🔍</span>
+                        <input id="leadSearchInput" type="text" placeholder="Tìm theo tên, SĐT, trường, Study Planner..." onkeyup="filterLeadsTable()">
+                    </div>
+                    <select id="leadTempFilter" onchange="filterLeadsTable()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;font-weight:600;">
+                        <option value="">🌡️ Tất cả mức độ</option>
+                        <option value="hot">🔥 Chỉ xem LEAD NÓNG</option>
+                        <option value="warm">⚡ Chỉ xem LEAD ẤM</option>
+                        <option value="standard">❄️ Lead mới khác</option>
+                    </select>
+                    <select id="leadUtmFilter" onchange="filterLeadsTable()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;font-weight:600;">
+                        ' . $utmOptionsHtml . '
+                    </select>
+                </div>
+                <button type="button" onclick="exportFilteredLeadsCSV()" style="padding:9px 14px;background:#059669;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;">📥 Xuất CSV Leads đang lọc</button>
             </div>
             <div class="table-wrap">
                 <table class="data-table" id="leadsTable">
                     <thead>
                         <tr>
-                            <th>ID</th><th>Thời gian (UTC)</th><th>Liên hệ</th><th>Biểu mẫu / Nguồn</th><th>Nhu cầu</th><th>Chi tiết</th><th>Tác vụ</th>
+                            <th>ID</th><th>Thời gian (UTC)</th><th>Phân loại</th><th>Liên hệ</th><th>Biểu mẫu / Nguồn QR</th><th>Nhu cầu</th><th>Chi tiết &amp; 5 Trạm</th><th>Tác vụ</th>
                         </tr>
                     </thead>
-                    <tbody>' . ($leadsRows !== '' ? $leadsRows : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">Chưa có đăng ký nào.</td></tr>') . '</tbody>
+                    <tbody>' . ($leadsRows !== '' ? $leadsRows : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">Chưa có đăng ký nào.</td></tr>') . '</tbody>
                 </table>
             </div>
         </div>' . $paginationHtml;
@@ -2245,6 +2419,131 @@ try {
             const cbs = document.querySelectorAll('.user-cb');
             cbs.forEach(cb => cb.checked = master.checked);
         }
+
+        function slugifyVietnamese(str) {
+            return (str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '') || 'su_kien';
+        }
+
+        function toggleQrBuilder() {
+            const body = document.getElementById('qrBuilderBody');
+            if (!body) return;
+            body.style.display = (body.style.display === 'none') ? 'grid' : 'none';
+        }
+
+        function updateQrUtmBuilder() {
+            const schoolInput = document.getElementById('qrSchoolName');
+            const mediumInput = document.getElementById('qrMedium');
+            const campInput = document.getElementById('qrCampaign');
+            const urlOut = document.getElementById('qrGeneratedUrl');
+            const imgOut = document.getElementById('qrPreviewImg');
+            const titleOut = document.getElementById('qrPreviewTitle');
+            const dlLink = document.getElementById('qrDownloadLink');
+            const testLink = document.getElementById('qrTestLink');
+            if (!schoolInput || !urlOut) return;
+
+            const schoolRaw = schoolInput.value.trim() || 'Hội thảo KIPA';
+            const slug = slugifyVietnamese(schoolRaw);
+            const utmSource = slug.startsWith('qr_') ? slug : ('qr_' + slug);
+            const utmMedium = mediumInput ? mediumInput.value : 'offline';
+            const utmCampaign = slugifyVietnamese(campInput ? campInput.value : 'unlock_your_future') || 'unlock_your_future';
+
+            const fullUrl = 'https://kipaviethan.edu.vn/hoi-thao-tu-van-du-hoc/?utm_source=' + encodeURIComponent(utmSource)
+                + '&utm_medium=' + encodeURIComponent(utmMedium)
+                + '&utm_campaign=' + encodeURIComponent(utmCampaign);
+
+            urlOut.value = fullUrl;
+            if (titleOut) titleOut.textContent = 'QR SỰ KIỆN: ' + schoolRaw.toUpperCase();
+            const qrApiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(fullUrl);
+            if (imgOut) imgOut.src = qrApiUrl;
+            if (dlLink) {
+                dlLink.href = qrApiUrl;
+                dlLink.setAttribute('download', 'KIPA-QR-' + utmSource + '.png');
+            }
+            if (testLink) testLink.href = fullUrl;
+        }
+
+        function copyQrUtmUrl() {
+            const urlOut = document.getElementById('qrGeneratedUrl');
+            const fb = document.getElementById('qrCopyFeedback');
+            if (!urlOut) return;
+            urlOut.select();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(urlOut.value).then(() => {
+                    if (fb) fb.textContent = '✓ Đã sao chép link UTM! Bạn có thể dán ngay vào Slide/Canva.';
+                });
+            } else {
+                document.execCommand('copy');
+                if (fb) fb.textContent = '✓ Đã sao chép link UTM!';
+            }
+        }
+
+        function filterLeadsTable() {
+            const q = (document.getElementById('leadSearchInput')?.value || '').toLowerCase().trim();
+            const temp = document.getElementById('leadTempFilter')?.value || '';
+            const utm = document.getElementById('leadUtmFilter')?.value || '';
+            const rows = document.querySelectorAll('#leadsTable tbody tr.lead-row');
+            rows.forEach(r => {
+                const rSearch = r.getAttribute('data-search') || '';
+                const rTemp = r.getAttribute('data-temp') || '';
+                const rUtm = r.getAttribute('data-utm') || '';
+                const okQ = !q || rSearch.includes(q);
+                const okT = !temp || rTemp === temp;
+                const okU = !utm || rUtm === utm;
+                r.style.display = (okQ && okT && okU) ? '' : 'none';
+            });
+        }
+
+        function quickFilterTemp(tempVal) {
+            const sel = document.getElementById('leadTempFilter');
+            if (sel) {
+                sel.value = (sel.value === tempVal) ? '' : tempVal;
+                filterLeadsTable();
+            }
+        }
+
+        function selectLeadSchoolFilter(utmVal) {
+            const sel = document.getElementById('leadUtmFilter');
+            if (sel) {
+                sel.value = utmVal;
+                filterLeadsTable();
+            }
+        }
+
+        function exportFilteredLeadsCSV() {
+            let csv = "\uFEFFID,ThoiGian,PhanLoai,HoTen,SoDienThoai,Truong_NguonQR,ChuongTrinh,TomTat5Tram_NhuCau\n";
+            const rows = document.querySelectorAll('#leadsTable tbody tr.lead-row');
+            rows.forEach(r => {
+                if (r.style.display === 'none') return;
+                const id = (r.querySelector('td')?.innerText || '').trim();
+                const created = (r.getAttribute('data-created') || '').replace(/"/g, '""');
+                const temp = (r.getAttribute('data-temp-label') || '').replace(/"/g, '""');
+                const name = (r.getAttribute('data-name') || '').replace(/"/g, '""');
+                const phone = (r.getAttribute('data-phone') || '').replace(/"/g, '""');
+                const school = (r.getAttribute('data-school') || '').replace(/"/g, '""');
+                const prog = (r.getAttribute('data-program') || '').replace(/"/g, '""');
+                const summary = (r.getAttribute('data-summary') || '').replace(/"/g, '""');
+                csv += `"${id}","${created}","${temp}","${name}","${phone}","${school}","${prog}","${summary}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'kipa_leads_event_filtered.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('qrSchoolName')) {
+                updateQrUtmBuilder();
+            }
+        });
 
         function exportDataCSV() {
             let csv = "ID,HoTen,Username,Email,Phone,PhongBan,VaiTro,PhamVi,TrangThai\n";

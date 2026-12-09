@@ -4,6 +4,7 @@ KIPA AdminOS - Dashboard View & Enterprise RBAC Interface
 Combines Taskora, AdminOS, and Sneat UI Kit design paradigms.
 """
 
+import html as html_lib
 import json
 from urllib.parse import quote
 
@@ -500,31 +501,221 @@ def render_full_dashboard(leads, admins, students=None, active_tab='accounts', s
         </div>
         ''')
 
-    # Build Leads Tab HTML
+    # Build Leads Tab HTML + Hot Lead Scoring + QR UTM Generator
     leads_rows = []
+    hot_count = 0
+    warm_count = 0
+    school_stats = {}
+
     for l in leads:
+        raw_details = l.get('details_json') or '{}'
+        try:
+            details = json.loads(raw_details) if isinstance(raw_details, str) else (raw_details or {})
+        except Exception:
+            details = {}
+        if not isinstance(details, dict):
+            details = {}
+
+        utm_source = str(details.get('utm_source') or '').strip()
+        utm_medium = str(details.get('utm_medium') or '').strip()
+        school_name = str(details.get('school') or '').strip()
+        audience_val = str(details.get('audience') or '')
+        station_summary = str(details.get('station_summary') or '').strip()
+        notes_val = str(details.get('notes') or '')
+        topics_raw = details.get('topics')
+        topics_val = ', '.join(str(x) for x in topics_raw) if isinstance(topics_raw, list) else str(topics_raw or '')
+        program_val = str(l.get('program') or '')
+
+        combined = f"{station_summary} {notes_val} {topics_val} {audience_val} {program_val}".lower()
+        has_planner = ('study planner' in combined) or ('dự toán:' in combined)
+        has_station = any(k in combined for k in ('trạm 01', 'trạm 02', 'trạm 04'))
+        is_parent = 'phụ huynh' in combined
+        wants_study = 'du học' in combined
+
+        if has_planner or is_parent or (has_station and wants_study):
+            temp_key = 'hot'
+            temp_label = '🔥 LEAD NÓNG'
+            temp_style = 'background:#fef2f2;color:#dc2626;border:1px solid #fecaca;'
+            hot_count += 1
+        elif has_station or l.get('form_type') in ('unlock_future_event', 'consultation', 'duhoc_consultation'):
+            temp_key = 'warm'
+            temp_label = '⚡ LEAD ẤM'
+            temp_style = 'background:#fffbeb;color:#b45309;border:1px solid #fde68a;'
+            warm_count += 1
+        else:
+            temp_key = 'standard'
+            temp_label = '❄️ MỚI'
+            temp_style = 'background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;'
+
+        source_bucket = utm_source if (utm_source and utm_source != 'direct') else school_name
+        if source_bucket:
+            if source_bucket not in school_stats:
+                school_stats[source_bucket] = {'total': 0, 'hot': 0}
+            school_stats[source_bucket]['total'] += 1
+            if temp_key == 'hot':
+                school_stats[source_bucket]['hot'] += 1
+
+        esc = html_lib.escape
+        src_html = f'<span class="badge-dept" style="background:#e0f2fe;color:#0369a1;">{esc(str(l.get("form_type") or ""))}</span>'
+        if utm_source and utm_source != 'direct':
+            src_html += f'<br><span class="badge-dept" style="margin-top:4px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">📍 {esc(utm_source)}</span>'
+        if school_name:
+            src_html += f'<br><span style="font-size:11px;font-weight:700;color:#0f172a;">🏫 {esc(school_name)}</span>'
+        if utm_medium and utm_medium != 'web':
+            src_html += f'<br><span style="font-size:11px;color:#64748b;">Điểm quét: {esc(utm_medium)}</span>'
+        src_page = str(l.get('source_page') or '')
+        src_html += f'<br><a href="{esc(src_page)}" target="_blank" style="font-size:11px;color:#0284c7;">{esc(src_page)}</a>'
+
+        summary_box = ''
+        if station_summary:
+            summary_box = f'<div style="margin-bottom:6px;padding:6px 8px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11px;color:#1e3a8a;max-width:320px;"><strong>🧭 5 Trạm / Study Planner:</strong><br>{esc(station_summary)}</div>'
+        extra_lines = []
+        for k, v in details.items():
+            if k in ('utm_source', 'utm_medium', 'utm_campaign', 'station_summary'):
+                continue
+            txt = ', '.join(str(x) for x in v) if isinstance(v, list) else str(v)
+            if txt.strip():
+                extra_lines.append(f'{k}: {txt}')
+        detail_html = summary_box + f'<pre style="max-width:320px;font:11px monospace;white-space:pre-wrap;color:#334155;">{esc(chr(10).join(extra_lines))}</pre>'
+
+        search_blob = f"{l.get('contact_name','')} {l.get('phone','')} {program_val} {utm_source} {school_name} {station_summary} {topics_val} {notes_val}".lower()
         leads_rows.append(f'''
-        <tr>
+        <tr class="lead-row" data-temp="{temp_key}" data-utm="{esc(source_bucket)}" data-search="{esc(search_blob)}" data-name="{esc(str(l.get('contact_name') or ''))}" data-phone="{esc(str(l.get('phone') or ''))}" data-school="{esc(school_name or utm_source)}" data-program="{esc(program_val)}" data-summary="{esc(station_summary or topics_val)}" data-temp-label="{esc(temp_label)}" data-created="{esc(str(l.get('created_at') or ''))}">
             <td style="font-weight:bold;color:#1e293b;">#{l.get('id')}</td>
-            <td style="font-size:12px;color:#64748b;white-space:nowrap;">{l.get('created_at')}</td>
-            <td style="font-weight:bold;color:#0284c7;">{l.get('contact_name')}</td>
-            <td style="font-weight:600;">{l.get('phone')}</td>
-            <td><span class="badge-dept" style="background:#e0f2fe;color:#0369a1;">{l.get('form_type')}</span></td>
-            <td style="font-size:12px;"><a href="{l.get('source_page')}" target="_blank" style="color:#0284c7;">{l.get('source_page')}</a></td>
+            <td style="font-size:12px;color:#64748b;white-space:nowrap;">{esc(str(l.get('created_at') or ''))}</td>
+            <td><span style="display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;{temp_style}">{temp_label}</span></td>
+            <td><strong style="color:#0284c7;">{esc(str(l.get('contact_name') or ''))}</strong><br><span style="font-weight:600;">{esc(str(l.get('phone') or ''))}</span></td>
+            <td>{src_html}</td>
+            <td style="font-size:12px;font-weight:600;color:#0f172a;">{esc(program_val)}</td>
+            <td>{detail_html}</td>
         </tr>
         ''')
+
+    sorted_schools = sorted(school_stats.items(), key=lambda kv: (kv[1]['total'], kv[1]['hot']), reverse=True)
+    utm_options = '<option value="">🏫 Tất cả Trường / Nguồn QR</option>'
+    school_pills = ''
+    for src_k, st_d in sorted_schools:
+        ek = html_lib.escape(src_k)
+        js_k = src_k.replace("\\", "\\\\").replace("'", "\\'")
+        utm_options += f'<option value="{ek}">{ek} ({st_d["total"]} Lead • {st_d["hot"]} Nóng)</option>'
+        hot_badge = f'<span style="background:#dc2626;color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">🔥 {st_d["hot"]}</span>' if st_d['hot'] > 0 else ''
+        school_pills += f'''<button type="button" onclick="selectLeadSchoolFilter('{html_lib.escape(js_k)}')" style="padding:6px 12px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            <span>📍 {ek}</span>
+            <span style="background:#0284c7;color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;">{st_d['total']}</span>
+            {hot_badge}
+        </button>'''
+
+    school_filter_bar = ''
+    if school_pills:
+        school_filter_bar = f'''<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:12px;font-weight:700;color:#475569;">Lọc nhanh theo Trường / QR:</span>
+            <button type="button" onclick="selectLeadSchoolFilter('')" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;">Tất cả</button>
+            {school_pills}
+        </div>'''
+
     leads_table_html = f'''
-    <div class="table-wrap" style="background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>ID</th><th>Thời gian</th><th>Họ và tên</th><th>Số điện thoại</th><th>Biểu mẫu</th><th>Trang nguồn</th>
-                </tr>
-            </thead>
-            <tbody>
-                {''.join(leads_rows) if leads else '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8;">Chưa có dữ liệu đăng ký tư vấn.</td></tr>'}
-            </tbody>
-        </table>
+    <div class="table-card" style="margin-bottom:20px;padding:20px;border:1px solid #bfdbfe;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+                <h2 style="font-size:17px;font-weight:800;color:#081d36;margin:0;">📱 Tạo Link &amp; Mã QR Hội thảo riêng cho từng Trường THPT</h2>
+                <p style="font-size:12.5px;color:#475569;margin-top:3px;">Gõ tên trường → tự động gắn mã UTM theo dõi nguồn Lead &amp; tạo ảnh QR độ nét cao để chèn lên Slide / Standee / Voucher 5TR.</p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="toggleQrBuilder()" id="btnToggleQrBuilder" style="padding:7px 14px;font-size:12px;">Thu gọn / Mở rộng</button>
+        </div>
+
+        <div id="qrBuilderBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                    <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">1. Tên Trường THPT / Địa điểm sự kiện *</label>
+                    <input id="qrSchoolName" type="text" value="THPT Lê Hồng Phong" oninput="updateQrUtmBuilder()" placeholder="VD: THPT Lê Hồng Phong, THPT Ngô Quyền..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div>
+                        <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">2. Vị trí đặt mã QR</label>
+                        <select id="qrMedium" onchange="updateQrUtmBuilder()" style="width:100%;padding:10px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                            <option value="slide_hoitruong">Slide màn hình hội trường</option>
+                            <option value="standee_checkin">Standee quầy Check-in</option>
+                            <option value="voucher_5tr">Thẻ cứng Voucher 5TR</option>
+                            <option value="offline">Phiếu khảo sát / Tờ rơi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">3. Mã chiến dịch (Campaign)</label>
+                        <input id="qrCampaign" type="text" value="unlock_your_future" oninput="updateQrUtmBuilder()" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;">
+                    </div>
+                </div>
+                <div>
+                    <label style="display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">Link UTM tự động sinh ra:</label>
+                    <div style="display:flex;gap:8px;">
+                        <input id="qrGeneratedUrl" type="text" readonly style="flex:1;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-family:monospace;background:#f8fafc;color:#0369a1;">
+                        <button type="button" onclick="copyQrUtmUrl()" style="padding:9px 14px;background:#0274BD;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">📋 Copy</button>
+                    </div>
+                    <div id="qrCopyFeedback" style="font-size:11.5px;color:#059669;font-weight:700;margin-top:4px;min-height:16px;"></div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+                <div id="qrPreviewTitle" style="font-size:13px;font-weight:800;color:#081d36;">QR SỰ KIỆN: THPT LÊ HỒNG PHONG</div>
+                <img id="qrPreviewImg" src="" alt="Mã QR sự kiện KIPA theo trường THPT" style="width:170px;height:170px;border:1px solid #e2e8f0;border-radius:10px;padding:6px;background:#fff;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <a id="qrDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download="kipa-qr-event.png" style="padding:8px 14px;background:#081d36;color:#FFF017;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">📥 Mở / Tải ảnh QR PNG</a>
+                    <a id="qrTestLink" href="#" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">🔗 Mở test trang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Tổng Lead ghi nhận</div>
+            <div style="font-size:24px;font-weight:800;color:#081d36;margin-top:2px;">{len(leads)}</div>
+        </div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:14px 16px;cursor:pointer;" onclick="quickFilterTemp('hot')">
+            <div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;">🔥 Lead Nóng (Ưu tiên gọi ngay)</div>
+            <div style="font-size:24px;font-weight:800;color:#b91c1c;margin-top:2px;">{hot_count}</div>
+        </div>
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;cursor:pointer;" onclick="quickFilterTemp('warm')">
+            <div style="font-size:11px;font-weight:800;color:#b45309;text-transform:uppercase;">⚡ Lead Ấm (Mời học thử Zalo)</div>
+            <div style="font-size:24px;font-weight:800;color:#b45309;margin-top:2px;">{warm_count}</div>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px 16px;">
+            <div style="font-size:11px;font-weight:800;color:#15803d;text-transform:uppercase;">🏫 Số Trường / Nguồn QR</div>
+            <div style="font-size:24px;font-weight:800;color:#166534;margin-top:2px;">{len(school_stats)}</div>
+        </div>
+    </div>
+    {school_filter_bar}
+
+    <div class="table-card">
+        <div class="table-toolbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1;">
+                <div class="table-search" style="min-width:220px;">
+                    <span style="color:#94a3b8;">🔍</span>
+                    <input id="leadSearchInput" type="text" placeholder="Tìm theo tên, SĐT, trường, Study Planner..." onkeyup="filterLeadsTable()">
+                </div>
+                <select id="leadTempFilter" onchange="filterLeadsTable()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;font-weight:600;">
+                    <option value="">🌡️ Tất cả mức độ</option>
+                    <option value="hot">🔥 Chỉ xem LEAD NÓNG</option>
+                    <option value="warm">⚡ Chỉ xem LEAD ẤM</option>
+                    <option value="standard">❄️ Lead mới khác</option>
+                </select>
+                <select id="leadUtmFilter" onchange="filterLeadsTable()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;font-weight:600;">
+                    {utm_options}
+                </select>
+            </div>
+            <button type="button" onclick="exportFilteredLeadsCSV()" style="padding:9px 14px;background:#059669;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;">📥 Xuất CSV Leads đang lọc</button>
+        </div>
+        <div class="table-wrap" style="background:#fff;border-radius:12px;">
+            <table class="data-table" id="leadsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Thời gian</th><th>Phân loại</th><th>Liên hệ</th><th>Biểu mẫu / Nguồn QR</th><th>Nhu cầu</th><th>Chi tiết &amp; 5 Trạm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {''.join(leads_rows) if leads else '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8;">Chưa có dữ liệu đăng ký tư vấn.</td></tr>'}
+                </tbody>
+            </table>
+        </div>
     </div>
     '''
 
@@ -2034,6 +2225,135 @@ def render_full_dashboard(leads, admins, students=None, active_tab='accounts', s
             const cbs = document.querySelectorAll('.user-cb');
             cbs.forEach(cb => cb.checked = master.checked);
         }}
+
+        function slugifyVietnamese(str) {{
+            return (str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '') || 'su_kien';
+        }}
+
+        function toggleQrBuilder() {{
+            const body = document.getElementById('qrBuilderBody');
+            if (!body) return;
+            body.style.display = (body.style.display === 'none') ? 'grid' : 'none';
+        }}
+
+        function updateQrUtmBuilder() {{
+            const schoolInput = document.getElementById('qrSchoolName');
+            const mediumInput = document.getElementById('qrMedium');
+            const campInput = document.getElementById('qrCampaign');
+            const urlOut = document.getElementById('qrGeneratedUrl');
+            const imgOut = document.getElementById('qrPreviewImg');
+            const titleOut = document.getElementById('qrPreviewTitle');
+            const dlLink = document.getElementById('qrDownloadLink');
+            const testLink = document.getElementById('qrTestLink');
+            if (!schoolInput || !urlOut) return;
+
+            const schoolRaw = schoolInput.value.trim() || 'Hội thảo KIPA';
+            const slug = slugifyVietnamese(schoolRaw);
+            const utmSource = slug.startsWith('qr_') ? slug : ('qr_' + slug);
+            const utmMedium = mediumInput ? mediumInput.value : 'offline';
+            const utmCampaign = slugifyVietnamese(campInput ? campInput.value : 'unlock_your_future') || 'unlock_your_future';
+
+            const baseOrigin = window.location.origin.includes('localhost') ? window.location.origin : 'https://kipaviethan.edu.vn';
+            const prodUrl = 'https://kipaviethan.edu.vn/hoi-thao-tu-van-du-hoc/?utm_source=' + encodeURIComponent(utmSource)
+                + '&utm_medium=' + encodeURIComponent(utmMedium)
+                + '&utm_campaign=' + encodeURIComponent(utmCampaign);
+            const localTestUrl = baseOrigin + '/hoi-thao-tu-van-du-hoc/?utm_source=' + encodeURIComponent(utmSource)
+                + '&utm_medium=' + encodeURIComponent(utmMedium)
+                + '&utm_campaign=' + encodeURIComponent(utmCampaign);
+
+            urlOut.value = prodUrl;
+            if (titleOut) titleOut.textContent = 'QR SỰ KIỆN: ' + schoolRaw.toUpperCase();
+            const qrApiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(prodUrl);
+            if (imgOut) imgOut.src = qrApiUrl;
+            if (dlLink) {{
+                dlLink.href = qrApiUrl;
+                dlLink.setAttribute('download', 'KIPA-QR-' + utmSource + '.png');
+            }}
+            if (testLink) testLink.href = localTestUrl;
+        }}
+
+        function copyQrUtmUrl() {{
+            const urlOut = document.getElementById('qrGeneratedUrl');
+            const fb = document.getElementById('qrCopyFeedback');
+            if (!urlOut) return;
+            urlOut.select();
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+                navigator.clipboard.writeText(urlOut.value).then(() => {{
+                    if (fb) fb.textContent = '✓ Đã sao chép link UTM! Bạn có thể dán ngay vào Slide/Canva.';
+                }});
+            }} else {{
+                document.execCommand('copy');
+                if (fb) fb.textContent = '✓ Đã sao chép link UTM!';
+            }}
+        }}
+
+        function filterLeadsTable() {{
+            const q = (document.getElementById('leadSearchInput')?.value || '').toLowerCase().trim();
+            const temp = document.getElementById('leadTempFilter')?.value || '';
+            const utm = document.getElementById('leadUtmFilter')?.value || '';
+            const rows = document.querySelectorAll('#leadsTable tbody tr.lead-row');
+            rows.forEach(r => {{
+                const rSearch = r.getAttribute('data-search') || '';
+                const rTemp = r.getAttribute('data-temp') || '';
+                const rUtm = r.getAttribute('data-utm') || '';
+                const okQ = !q || rSearch.includes(q);
+                const okT = !temp || rTemp === temp;
+                const okU = !utm || rUtm === utm;
+                r.style.display = (okQ && okT && okU) ? '' : 'none';
+            }});
+        }}
+
+        function quickFilterTemp(tempVal) {{
+            const sel = document.getElementById('leadTempFilter');
+            if (sel) {{
+                sel.value = (sel.value === tempVal) ? '' : tempVal;
+                filterLeadsTable();
+            }}
+        }}
+
+        function selectLeadSchoolFilter(utmVal) {{
+            const sel = document.getElementById('leadUtmFilter');
+            if (sel) {{
+                sel.value = utmVal;
+                filterLeadsTable();
+            }}
+        }}
+
+        function exportFilteredLeadsCSV() {{
+            let csv = "\\uFEFFID,ThoiGian,PhanLoai,HoTen,SoDienThoai,Truong_NguonQR,ChuongTrinh,TomTat5Tram_NhuCau\\n";
+            const rows = document.querySelectorAll('#leadsTable tbody tr.lead-row');
+            rows.forEach(r => {{
+                if (r.style.display === 'none') return;
+                const id = (r.querySelector('td')?.innerText || '').trim();
+                const created = (r.getAttribute('data-created') || '').replace(/"/g, '""');
+                const temp = (r.getAttribute('data-temp-label') || '').replace(/"/g, '""');
+                const name = (r.getAttribute('data-name') || '').replace(/"/g, '""');
+                const phone = (r.getAttribute('data-phone') || '').replace(/"/g, '""');
+                const school = (r.getAttribute('data-school') || '').replace(/"/g, '""');
+                const prog = (r.getAttribute('data-program') || '').replace(/"/g, '""');
+                const summary = (r.getAttribute('data-summary') || '').replace(/"/g, '""');
+                csv += '"' + id + '","' + created + '","' + temp + '","' + name + '","' + phone + '","' + school + '","' + prog + '","' + summary + '"\\n';
+            }});
+            const blob = new Blob([csv], {{ type: 'text/csv;charset=utf-8;' }});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'kipa_leads_event_filtered.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }}
+
+        document.addEventListener('DOMContentLoaded', function() {{
+            if (document.getElementById('qrSchoolName')) {{
+                updateQrUtmBuilder();
+            }}
+        }});
 
         function exportDataCSV() {{
             let csv = "ID,HoTen,Username,Email,Phone,PhongBan,VaiTro,PhamVi,TrangThai\\n";

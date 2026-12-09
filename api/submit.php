@@ -103,6 +103,12 @@ $formTypes = [
         'required' => ['name', 'phone', 'program', 'consent'],
         'contact' => 'name',
     ],
+    'unlock_future_event' => [
+        'path' => '/hoi-thao-tu-van-du-hoc/',
+        'keys' => ['name', 'phone', 'email', 'audience', 'school', 'topics', 'notes', 'utm_source', 'utm_medium', 'utm_campaign', 'station_summary', 'consent'],
+        'required' => ['name', 'phone', 'audience', 'topics', 'consent'],
+        'contact' => 'name',
+    ],
 ];
 
 $type = $request['form_type'] ?? null;
@@ -146,7 +152,7 @@ foreach ($fields as $key => $value) {
         kipa_json_response(422, ['error' => 'Một hoặc nhiều trường có định dạng không hợp lệ.']);
     }
     $value = trim($value);
-    if (kipa_text_length($value) > ($key === 'letter' ? 10000 : ($key === 'message' || $key === 'proposal' || $key === 'notes' ? 2000 : 254))) {
+    if (kipa_text_length($value) > ($key === 'letter' ? 10000 : ($key === 'message' || $key === 'proposal' || $key === 'notes' || $key === 'station_summary' ? 2000 : 254))) {
         kipa_json_response(422, ['error' => 'Một hoặc nhiều trường vượt quá độ dài cho phép.']);
     }
     if (preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $value)) {
@@ -189,6 +195,7 @@ $program = $cleanFields['program']
     ?? $cleanFields['class_choice']
     ?? $cleanFields['market']
     ?? $cleanFields['cooperation_type']
+    ?? ($type === 'unlock_future_event' ? ('Hội thảo Unlock Your Future' . (!empty($cleanFields['audience']) ? ' - ' . $cleanFields['audience'] : '')) : null)
     ?? ($type === 'future_letter' ? ('Lá thư tương lai' . (isset($cleanFields['receive_date']) && $cleanFields['receive_date'] !== '' ? ' (Dự kiến: ' . $cleanFields['receive_date'] . ')' : (isset($cleanFields['target_year']) && $cleanFields['target_year'] !== '' ? ' (' . $cleanFields['target_year'] . ')' : ''))) : null);
 $email = $email === '' ? null : $email;
 
