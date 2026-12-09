@@ -1002,6 +1002,10 @@
             display: table-cell;
         }
     }
+    .uyf-voucher-card {
+        background: linear-gradient(135deg, #081D36 0%, #0d3262 60%, #0274BD 100%);
+        border: 2px dashed #FFF017;
+    }
 </style>
 
 <!-- ========================================================= -->
@@ -2109,6 +2113,29 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Share Cost Breakdown to Parents Bar -->
+                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs text-[#081D36]">
+                            <div class="font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane text-[#0068FF]"></i>
+                                <span>Muốn chia sẻ bảng dự toán này để bàn bạc cùng Bố/Mẹ?</span>
+                            </div>
+                            <div id="uyf-share-status" aria-live="polite" class="text-slate-600 mt-0.5">Bấm nút bên cạnh để gửi nhanh bản tóm tắt chi phí minh bạch qua Zalo.</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="window.uyfSharePlannerToParent()"
+                                    class="inline-flex items-center gap-1.5 bg-[#0068FF] hover:bg-blue-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <span>Gửi Bố/Mẹ qua Zalo</span>
+                            </button>
+                            <button type="button" onclick="window.uyfCopyPlannerForParent()"
+                                    class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-[#081D36] border border-slate-300 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Sao chép</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 5. Dynamic Global Comparison Table -->
@@ -2873,26 +2900,53 @@
 <!-- ========================================================= -->
 <!-- MODALS: SUCCESS POPUP & REWARD POLICY                     -->
 <!-- ========================================================= -->
-<dialog id="uyf-success-modal" aria-labelledby="uyf-success-title" class="rounded-3xl p-0 max-w-md uyf-dialog shadow-2xl border border-slate-200 overflow-hidden">
-    <div class="bg-gradient-to-r from-[#0274BD] to-[#081D36] text-white p-6 text-center space-y-2">
-        <div class="w-14 h-14 rounded-full bg-[#FFF017] text-[#081D36] mx-auto flex items-center justify-center text-2xl shadow-lg">
+<dialog id="uyf-success-modal" aria-labelledby="uyf-success-title" class="rounded-3xl p-0 max-w-lg uyf-dialog shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="bg-gradient-to-r from-[#0274BD] to-[#081D36] text-white p-5 text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-full bg-[#FFF017] text-[#081D36] mx-auto flex items-center justify-center text-xl shadow-lg">
             <i class="fa-solid fa-check"></i>
         </div>
         <h3 id="uyf-success-title" class="font-phudu text-2xl font-extrabold">ĐĂNG KÝ THÀNH CÔNG!</h3>
-        <p class="text-xs text-sky-100">Xin chào <strong data-modal-name class="text-[#FFF017]">bạn</strong>!</p>
+        <p class="text-xs text-sky-100">Xin chào <strong data-modal-name class="text-[#FFF017]">bạn</strong>! Chuyên viên KIPA sẽ liên hệ trong 15–30 phút.</p>
     </div>
-    <div class="p-6 bg-white text-center space-y-4">
-        <p class="text-sm text-slate-700 leading-relaxed">
-            Cảm ơn bạn đã đăng ký! Chuyên viên KIPA sẽ liên hệ trong <strong>15–30 phút</strong>. Mời bạn vào nhóm Zalo để nhận Ebook &amp; tài liệu học tiếng Hàn miễn phí ngay.
-        </p>
+    <div class="p-5 sm:p-6 bg-white text-center space-y-4">
+        <!-- Personalized E-Voucher 5.000.000đ -->
+        <div class="uyf-voucher-card rounded-2xl p-4 text-left text-white space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FFF017] text-[#081D36] text-[10px] font-extrabold uppercase">E-VOUCHER ĐẶC QUYỀN SỰ KIỆN</span>
+                <span class="text-[11px] font-bold text-sky-200">KIPA VIỆT HÀN</span>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+                <div>
+                    <div class="text-[11px] text-sky-200 uppercase font-semibold">Cơ hội nhận thưởng du học Hàn Quốc</div>
+                    <div class="font-phudu text-2xl sm:text-3xl font-black text-[#FFF017] leading-none mt-0.5">5.000.000 VNĐ</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] text-sky-200 uppercase">Mã ưu đãi</div>
+                    <div id="uyf-voucher-code" class="font-bold text-xs sm:text-sm text-white bg-white/15 px-2.5 py-1 rounded-lg">KIPA-UYF-2026</div>
+                </div>
+            </div>
+            <div class="pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-1 text-[11px] text-sky-100">
+                <span>Học viên: <strong id="uyf-voucher-name" class="text-white">Học sinh KIPA</strong></span>
+                <span>Hạn ưu đãi: <strong id="uyf-voucher-expiry" class="text-[#FFF017]">Trong 14 ngày</strong></span>
+            </div>
+            <div class="text-[10px] text-slate-300">
+                Xuất trình ảnh E-Voucher tại VP KIPA: 16 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng • Hotline: 0941 356 862
+            </div>
+        </div>
+
         <div class="space-y-2.5">
+            <button type="button" onclick="window.uyfDownloadVoucher()"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-[#FFF017] hover:bg-amber-300 text-[#081D36] font-extrabold text-sm py-3 px-5 rounded-xl shadow-md transition-colors cursor-pointer">
+                <i class="fa-solid fa-download"></i>
+                <span>TẢI ẢNH E-VOUCHER 5.000.000Đ VỀ MÁY</span>
+            </button>
             <a href="https://zalo.me/g/ehkt1g0n2qjcbomdlgal" target="_blank" rel="noopener noreferrer"
-               class="w-full inline-flex items-center justify-center gap-2 bg-[#0068FF] hover:bg-blue-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-md">
+               class="w-full inline-flex items-center justify-center gap-2 bg-[#0068FF] hover:bg-blue-700 text-white font-extrabold text-sm py-3 px-5 rounded-xl shadow-md">
                 <i class="fa-solid fa-comments"></i>
                 <span>VÀO NHÓM ZALO NHẬN TÀI LIỆU NGAY</span>
             </a>
             <a href="tel:0941356862"
-               class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-[#081D36] font-bold text-sm py-3 px-5 rounded-xl">
+               class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-[#081D36] font-bold text-xs sm:text-sm py-2.5 px-5 rounded-xl">
                 <i class="fa-solid fa-phone"></i>
                 <span>Hotline sự kiện: 0941 356 862</span>
             </a>
@@ -3717,6 +3771,7 @@
         });
 
         // Update state & live badge
+        uyfState.lastActivePlan = activePlan;
         uyfState.plannerSummary = activePlan.name + ' (' + activePlan.score + '%) | ' + activePlan.programName + ' | Dự toán: ' + formatVND(activePlan.total);
         const sumP = document.getElementById('uyf-sum-planner');
         if (sumP) sumP.textContent = activePlan.flag + ' ' + activePlan.name + ' • ' + formatVND(activePlan.total);
@@ -3791,7 +3846,201 @@
             }
         } catch (e) {}
     });
-    // 9. Back to top arrow button
+    // 9. Share Study Planner Breakdown to Parents (Zalo / Copy)
+    function buildParentShareText() {
+        if (!uyfState.lastActivePlan) {
+            window.uyfRunPlanner(false);
+        }
+        const p = uyfState.lastActivePlan;
+        if (!p) return 'KIPA Global Study Planner: https://kipaviethan.edu.vn/hoi-thao-tu-van-du-hoc/';
+        return [
+            'Bố/Mẹ ơi, con vừa tính thử lộ trình du học tại Hội thảo KIPA – Unlock Your Future để nhà mình cùng tham khảo:',
+            '• Quốc gia đề xuất: ' + p.name + ' (Phù hợp ' + p.score + '%)',
+            '• Chương trình: ' + p.programName,
+            '• Học bổng dự kiến: ' + p.schLabel + (p.schSaving > 0 ? ' (Tiết kiệm ~' + formatVND(p.schSaving) + ')' : ''),
+            '• Tổng chi phí chuẩn bị ban đầu (ước tính): ' + formatVND(p.total) + (p.kipaBonus > 0 ? ' (đã trừ cơ hội thưởng 5.000.000đ)' : ''),
+            '• Cam kết KIPA: Công khai từng khoản trong hợp đồng, không phí ẩn & nhóm Zalo Dual-Care báo cáo song song cho bố mẹ.',
+            '• VP tiếp đón Hải Phòng: 16 Bùi Thị Xuân, P. Lê Thanh Nghị | Hotline sự kiện: 0941 356 862',
+            '• Xem chi tiết: https://kipaviethan.edu.vn/hoi-thao-tu-van-du-hoc/'
+        ].join('\n');
+    }
+
+    function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                resolve();
+            } catch (e) {
+                reject(e);
+            }
+        });
+    }
+
+    window.uyfCopyPlannerForParent = function () {
+        const text = buildParentShareText();
+        const statusEl = document.getElementById('uyf-share-status');
+        copyTextFallback(text).then(function () {
+            if (statusEl) {
+                statusEl.className = 'text-emerald-700 font-bold mt-0.5';
+                statusEl.textContent = '✓ Đã sao chép bảng dự toán! Bạn mở Zalo và Dán gửi cho Bố/Mẹ ngay nhé.';
+            }
+        }).catch(function () {
+            if (statusEl) {
+                statusEl.className = 'text-rose-600 font-bold mt-0.5';
+                statusEl.textContent = 'Không thể tự sao chép trên trình duyệt này, bạn hãy chụp màn hình bảng dự toán gửi Bố/Mẹ nhé.';
+            }
+        });
+    };
+
+    window.uyfSharePlannerToParent = function () {
+        const text = buildParentShareText();
+        const statusEl = document.getElementById('uyf-share-status');
+        if (navigator.share) {
+            navigator.share({
+                title: 'Bảng dự toán Du học – KIPA Global Study Planner',
+                text: text
+            }).then(function () {
+                if (statusEl) {
+                    statusEl.className = 'text-emerald-700 font-bold mt-0.5';
+                    statusEl.textContent = '✓ Đã mở chia sẻ tới Bố/Mẹ thành công!';
+                }
+            }).catch(function () {
+                window.uyfCopyPlannerForParent();
+            });
+        } else {
+            window.uyfCopyPlannerForParent();
+        }
+    };
+
+    // 10. Personalized E-Voucher 5.000.000đ Generator & PNG Downloader
+    const uyfVoucherData = {
+        name: 'Học sinh KIPA',
+        code: 'KIPA-UYF-2026',
+        expiry: 'Trong 14 ngày'
+    };
+
+    function computeExpiry14Days() {
+        const d = new Date();
+        d.setDate(d.getDate() + 14);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return dd + '/' + mm + '/' + yyyy;
+    }
+
+    document.addEventListener('kipa:form:success', function (event) {
+        const detail = event && event.detail ? event.detail : {};
+        if (!detail.form || detail.form.id !== 'uyf-register-form') return;
+        const fields = detail.fields || {};
+        const result = detail.result || {};
+        const name = (result.contact_name || fields.name || 'Học sinh KIPA').trim();
+        const suffix = result.id ? String(result.id).padStart(5, '0') : String(Math.floor(10000 + Math.random() * 90000));
+        uyfVoucherData.name = name;
+        uyfVoucherData.code = 'KIPA-UYF-' + suffix;
+        uyfVoucherData.expiry = computeExpiry14Days();
+
+        const nameEl = document.getElementById('uyf-voucher-name');
+        const codeEl = document.getElementById('uyf-voucher-code');
+        const expEl = document.getElementById('uyf-voucher-expiry');
+        if (nameEl) nameEl.textContent = uyfVoucherData.name;
+        if (codeEl) codeEl.textContent = uyfVoucherData.code;
+        if (expEl) expEl.textContent = uyfVoucherData.expiry;
+    });
+
+    window.uyfDownloadVoucher = function () {
+        try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            // Background Navy-Blue Gradient
+            const grad = ctx.createLinearGradient(0, 0, 1000, 540);
+            grad.addColorStop(0, '#081D36');
+            grad.addColorStop(0.6, '#0d3262');
+            grad.addColorStop(1, '#0274BD');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1000, 540);
+
+            // Decorative dashed yellow border
+            ctx.strokeStyle = '#FFF017';
+            ctx.lineWidth = 6;
+            ctx.setLineDash([14, 10]);
+            ctx.strokeRect(24, 24, 952, 492);
+            ctx.setLineDash([]);
+
+            // Top badge
+            ctx.fillStyle = '#FFF017';
+            ctx.fillRect(60, 58, 390, 42);
+            ctx.fillStyle = '#081D36';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('E-VOUCHER ĐẶC QUYỀN HỘI THẢO', 82, 86);
+
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('KIPA VIỆT HÀN – UNLOCK YOUR FUTURE', 940, 86);
+            ctx.textAlign = 'left';
+
+            // Main Reward Value
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText('CƠ HỘI NHẬN THƯỞNG KHI ĐĂNG KÝ DU HỌC HÀN QUỐC', 60, 155);
+
+            ctx.fillStyle = '#FFF017';
+            ctx.font = '900 78px sans-serif';
+            ctx.fillText('5.000.000 VNĐ', 60, 245);
+
+            // Divider
+            ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 285);
+            ctx.lineTo(940, 285);
+            ctx.stroke();
+
+            // Personal details
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('HỌ TÊN HỌC VIÊN / PHỤ HUYNH:', 60, 330);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 30px sans-serif';
+            ctx.fillText(uyfVoucherData.name, 60, 368);
+
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('MÃ ƯU ĐÃI CÁ NHÂN:', 620, 330);
+            ctx.fillStyle = '#FFF017';
+            ctx.font = 'bold 30px monospace';
+            ctx.fillText(uyfVoucherData.code, 620, 368);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('Hạn áp dụng ưu đãi: ' + uyfVoucherData.expiry + ' (áp dụng theo điều kiện & chính sách chương trình)', 60, 422);
+
+            ctx.fillStyle = '#bae6fd';
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillText('VP tiếp đón: 16 Bùi Thị Xuân, P. Lê Thanh Nghị, TP. Hải Phòng  |  Hotline: 0941 356 862', 60, 472);
+
+            const link = document.createElement('a');
+            link.download = 'KIPA-EVoucher-5TR-' + uyfVoucherData.code + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        } catch (err) {}
+    };
+
+    // 11. Back to top arrow button
     document.addEventListener('DOMContentLoaded', function () {
         const backToTopBtn = document.getElementById('uyf-back-to-top');
         if (!backToTopBtn) return;
