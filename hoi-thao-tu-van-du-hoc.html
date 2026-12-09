@@ -969,6 +969,39 @@
         color: #ffffff;
         box-shadow: 0 0 0 4px #f8fafc, 0 6px 14px -3px rgba(8, 29, 54, 0.25);
     }
+    .uyf-explore-banner {
+        position: relative;
+        height: 180px;
+        width: 100%;
+        overflow: hidden;
+    }
+    .uyf-explore-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8, 29, 54, 0.92) 0%, rgba(8, 29, 54, 0.35) 55%, rgba(8, 29, 54, 0.08) 100%);
+    }
+    .uyf-explore-caption {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        z-index: 2;
+    }
+    .uyf-explore-hot:hover {
+        background-color: #ffe4e6;
+    }
+    .uyf-sm-cell {
+        display: none;
+    }
+    @media (min-width: 640px) {
+        .uyf-sm-cell {
+            display: table-cell;
+        }
+    }
 </style>
 
 <!-- ========================================================= -->
@@ -1067,7 +1100,7 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-[#081D36]/95 via-[#081D36]/25 to-transparent"></div>
 
                     <!-- Top Floating Tag -->
-                    <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                         <span class="px-3 py-1 rounded-full bg-[#EC1E1B] text-white text-[11px] font-extrabold uppercase shadow-md">
                             <i class="fa-solid fa-bolt mr-1"></i> Sự kiện Học sinh THPT
                         </span>
@@ -2076,7 +2109,7 @@
                             <thead class="bg-slate-100 text-slate-600 text-[11px] uppercase">
                                 <tr>
                                     <th class="px-4 py-2.5 text-left font-extrabold">Khoản mục chi phí ban đầu</th>
-                                    <th class="px-4 py-2.5 text-left font-extrabold hidden sm:table-cell">Ghi chú minh bạch</th>
+                                    <th class="px-4 py-2.5 text-left font-extrabold uyf-sm-cell">Ghi chú minh bạch</th>
                                     <th class="px-4 py-2.5 text-right font-extrabold">Ước tính (VNĐ)</th>
                                 </tr>
                             </thead>
@@ -2660,22 +2693,22 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Cột 1: Du học các nước -->
             <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-shadow flex flex-col">
-                <div class="relative h-44 w-full">
+                <div class="uyf-explore-banner">
                     <img src="/assets/du-hoc-han-quoc/hero_du_hoc_thuc_te.jpg" alt="Chương trình Du học Quốc tế KIPA Việt Hàn" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#081D36] to-transparent opacity-80"></div>
-                    <div class="absolute bottom-3.5 left-5 right-5 flex items-center justify-between">
+                    <div class="uyf-explore-scrim"></div>
+                    <div class="uyf-explore-caption">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017]">Lộ trình học tập quốc tế</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017] block">Lộ trình học tập quốc tế</span>
                             <h3 class="font-phudu text-xl font-extrabold text-white">Du học các nước</h3>
                         </div>
-                        <span class="w-10 h-10 rounded-xl bg-[#0274BD] text-white flex items-center justify-center shadow-md">
+                        <span class="w-10 h-10 rounded-xl bg-[#0274BD] text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-graduation-cap"></i>
                         </span>
                     </div>
                 </div>
                 <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <a href="/du-hoc-han-quoc/" class="flex items-center justify-between p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors group">
+                        <a href="/du-hoc-han-quoc/" class="uyf-explore-hot flex items-center justify-between p-3 rounded-xl bg-rose-50 border border-rose-200 transition-colors group">
                             <div class="flex items-center gap-2.5">
                                 <span class="text-base">🇰🇷</span>
                                 <div>
@@ -2725,15 +2758,15 @@
 
             <!-- Cột 2: Xuất khẩu lao động các nước -->
             <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-shadow flex flex-col">
-                <div class="relative h-44 w-full">
+                <div class="uyf-explore-banner">
                     <img src="/assets/hoat-dong-su-kien/gallery-tap-the.jpg" alt="Chương trình Xuất khẩu lao động và Việc làm Quốc tế KIPA" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#081D36] to-transparent opacity-80"></div>
-                    <div class="absolute bottom-3.5 left-5 right-5 flex items-center justify-between">
+                    <div class="uyf-explore-scrim"></div>
+                    <div class="uyf-explore-caption">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017]">Việc làm chính ngạch thu nhập cao</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017] block">Việc làm chính ngạch thu nhập cao</span>
                             <h3 class="font-phudu text-xl font-extrabold text-white">Xuất khẩu lao động</h3>
                         </div>
-                        <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-briefcase"></i>
                         </span>
                     </div>
@@ -2790,15 +2823,15 @@
 
             <!-- Cột 3: Về KIPA Việt Hàn & Đào tạo -->
             <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-shadow flex flex-col">
-                <div class="relative h-44 w-full">
+                <div class="uyf-explore-banner">
                     <img src="/assets/home/card-he-thong-co-so.jpg" alt="Giới thiệu về KIPA Việt Hàn và hệ thống đào tạo" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#081D36] to-transparent opacity-80"></div>
-                    <div class="absolute bottom-3.5 left-5 right-5 flex items-center justify-between">
+                    <div class="uyf-explore-scrim"></div>
+                    <div class="uyf-explore-caption">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017]">Tìm hiểu đơn vị đồng hành</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FFF017] block">Tìm hiểu đơn vị đồng hành</span>
                             <h3 class="font-phudu text-xl font-extrabold text-white">Giới thiệu về KIPA</h3>
                         </div>
-                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-building-columns"></i>
                         </span>
                     </div>
@@ -3665,7 +3698,7 @@
             const tr = document.createElement('tr');
             tr.innerHTML =
                 '<td class="px-4 py-2.5 font-semibold text-slate-800">' + r.label + '</td>' +
-                '<td class="px-4 py-2.5 text-slate-500 hidden sm:table-cell">' + r.note + '</td>' +
+                '<td class="px-4 py-2.5 text-slate-500 uyf-sm-cell">' + r.note + '</td>' +
                 '<td class="px-4 py-2.5 text-right font-extrabold whitespace-nowrap ' + r.cls + '">' + r.val + '</td>';
             tbody.appendChild(tr);
         });
@@ -3675,7 +3708,7 @@
         trTotal.className = 'bg-blue-50 font-extrabold';
         trTotal.innerHTML =
             '<td class="px-4 py-3 text-[#081D36]">TỔNG KHOẢN CẦN CHUẨN BỊ BAN ĐẦU (ƯỚC TÍNH)</td>' +
-            '<td class="px-4 py-3 text-[#0274BD] text-xs hidden sm:table-cell">Đã trừ học bổng &amp; ưu đãi áp dụng</td>' +
+            '<td class="px-4 py-3 text-[#0274BD] text-xs uyf-sm-cell">Đã trừ học bổng &amp; ưu đãi áp dụng</td>' +
             '<td class="px-4 py-3 text-right text-base text-[#0274BD] whitespace-nowrap">' + formatVND(activePlan.total) + '</td>';
         tbody.appendChild(trTotal);
 
