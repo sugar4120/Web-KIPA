@@ -941,6 +941,34 @@
         border-color: #ffffff;
         transform: translateY(-3px);
     }
+    .uyf-timeline {
+        position: relative;
+        padding-left: 44px;
+    }
+    .uyf-timeline-rail {
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        bottom: 16px;
+        width: 2px;
+        background: linear-gradient(180deg, #0274BD 0%, #EC1E1B 38%, #059669 70%, #f59e0b 100%);
+        opacity: 0.35;
+    }
+    .uyf-timeline-dot {
+        position: absolute;
+        left: -44px;
+        top: 20px;
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffffff;
+        box-shadow: 0 0 0 4px #f8fafc, 0 6px 14px -3px rgba(8, 29, 54, 0.25);
+    }
 </style>
 
 <!-- ========================================================= -->
@@ -1085,7 +1113,7 @@
             <a href="#uyf-perks" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0274BD] whitespace-nowrap transition-colors">2. 6 Đặc quyền</a>
             <a href="#uyf-stations" class="px-3.5 py-2 rounded-full bg-blue-50 text-[#0274BD] border border-blue-200 whitespace-nowrap hover:bg-[#0274BD] hover:text-white transition-colors">3. 5 Trạm tương tác</a>
             <a href="#uyf-planner" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0274BD] whitespace-nowrap transition-colors">4. Study Planner</a>
-            <a href="#uyf-agenda" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0274BD] whitespace-nowrap transition-colors">5. Tiến trình 14h15–16h00</a>
+            <a href="#uyf-agenda" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0274BD] whitespace-nowrap transition-colors">5. Nội dung Hội thảo</a>
             <a href="#uyf-trust" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0274BD] whitespace-nowrap transition-colors">6. 4 Trụ cột niềm tin</a>
             <a href="#uyf-qr-gift" class="px-3.5 py-2 rounded-full bg-amber-100 text-amber-900 whitespace-nowrap hover:bg-amber-200 transition-colors">7. Quà tặng QR</a>
             <a href="#uyf-register" class="px-3.5 py-2 rounded-full bg-[#EC1E1B] text-white whitespace-nowrap hover:bg-red-700 transition-colors">8. Đăng ký 1-1</a>
@@ -2103,7 +2131,7 @@
 </section>
 
 <!-- ========================================================= -->
-<!-- 5B. TIẾN TRÌNH HỘI THẢO (14H15 – 16H00) & DIỄN GIẢ        -->
+<!-- 5B. NỘI DUNG CHÍNH HỘI THẢO & DIỄN GIẢ ĐỒNG HÀNH          -->
 <!-- ========================================================= -->
 <section id="uyf-agenda" class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -2112,62 +2140,64 @@
                 <i class="fa-solid fa-microphone-lines"></i> Chương trình chính thức tại các Trường THPT
             </span>
             <h2 class="font-phudu text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#081D36]">
-                TIẾN TRÌNH HỘI THẢO &amp; DIỄN GIẢ ĐỒNG HÀNH
+                NỘI DUNG CHÍNH HỘI THẢO &amp; DIỄN GIẢ ĐỒNG HÀNH
             </h2>
             <p class="text-sm sm:text-base text-slate-600">
-                Hội thảo <strong>"Định hướng nghề nghiệp – Cơ hội học tập và phát triển tương lai"</strong> • Dự kiến <strong>14h15 – 16h00</strong> • Phối hợp giữa Ban Giám hiệu các Trường THPT &amp; Công ty TNHH KIPA Việt Hàn.
+                Hội thảo <strong>"Định hướng nghề nghiệp – Cơ hội học tập và phát triển tương lai"</strong> • Phối hợp tổ chức bởi Ban Giám hiệu các Trường THPT &amp; KIPA Việt Hàn.
             </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left: Detailed Timeline (7 cols) -->
-            <div class="lg:col-span-7 space-y-3.5">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex gap-4">
-                    <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-[#081D36] font-extrabold text-xs h-fit shrink-0">14h15 – 14h45</div>
-                    <div class="space-y-1">
-                        <h3 class="font-bold text-sm sm:text-base text-[#081D36]">Đón tiếp &amp; Khai mạc chương trình</h3>
-                        <p class="text-xs sm:text-sm text-slate-600">Đón tiếp đại biểu, ổn định học sinh; MC <strong>Nguyễn Thanh Trúc</strong> tuyên bố lý do, giới thiệu đại biểu; <strong>Đại diện Ban Giám hiệu Nhà trường</strong> phát biểu khai mạc và định hướng vai trò của giáo dục.</p>
+            <!-- Left: Clean Visual Timeline - Core Content Only (7 cols) -->
+            <div class="lg:col-span-7 uyf-timeline space-y-5">
+                <!-- Vertical Timeline Rail -->
+                <div class="uyf-timeline-rail"></div>
+
+                <!-- Step 01 -->
+                <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <span class="uyf-timeline-dot bg-[#0274BD]">01</span>
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0274BD]">Phần 01 • Định hướng nghề nghiệp</span>
+                        <h3 class="font-phudu text-lg font-extrabold text-[#081D36]">Xu thế nghề nghiệp &amp; 4 con đường sau THPT</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Phân tích khách quan 4 lựa chọn sau tốt nghiệp (ĐH/CĐ trong nước, Du học, Học nghề – đi làm, Lập nghiệp địa phương) giúp học sinh tự đánh giá năng lực, sở trường và điều kiện gia đình.
+                        </p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 uyf-border-blue-accent border border-slate-200 shadow-sm flex gap-4">
-                    <div class="px-3 py-1.5 rounded-xl bg-blue-100 text-[#0274BD] font-extrabold text-xs h-fit shrink-0">14h45 – 15h05</div>
-                    <div class="space-y-2">
-                        <h3 class="font-bold text-sm sm:text-base text-[#081D36]">Phần 1: Định hướng nghề nghiệp &amp; 4 con đường sau THPT</h3>
-                        <p class="text-xs text-[#0274BD] font-bold">Diễn giả: Ông Nguyễn Bá Ninh – Giám đốc Tuyển dụng KIPA Việt Hàn</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
-                            <span>• Slide 1: Xu thế nghề nghiệp &amp; vai trò ngoại ngữ</span>
-                            <span>• Slide 2: 4 con đường sau tốt nghiệp THPT</span>
-                            <span>• Slide 3: Học tập trong nước &amp; Du học Hàn Quốc</span>
-                            <span>• Slide 4: Học nghề &amp; Lập nghiệp địa phương</span>
-                            <span>• Slide 5: Đánh giá năng lực &amp; tài chính gia đình</span>
-                            <span>• Slide 6: Thông điệp lớp 12 – Kiên trì đúng hướng</span>
-                        </div>
+                <!-- Step 02 -->
+                <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <span class="uyf-timeline-dot bg-[#EC1E1B]">02</span>
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EC1E1B]">Phần 02 • Góc nhìn doanh nghiệp</span>
+                        <h3 class="font-phudu text-lg font-extrabold text-[#081D36]">Tư duy lập nghiệp &amp; Hành trang người trẻ</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Chia sẻ thực chiến về tư duy lập nghiệp, thái độ, kỷ luật, vai trò của ngoại ngữ và khả năng thích nghi để bứt phá trong môi trường hội nhập quốc tế.
+                        </p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 uyf-border-red-accent border border-slate-200 shadow-sm flex gap-4">
-                    <div class="px-3 py-1.5 rounded-xl bg-rose-100 text-[#EC1E1B] font-extrabold text-xs h-fit shrink-0">15h05 – 15h25</div>
-                    <div class="space-y-1">
-                        <h3 class="font-bold text-sm sm:text-base text-[#081D36]">Phần 2: Tư duy lập nghiệp &amp; Hành trang người trẻ</h3>
-                        <p class="text-xs text-[#EC1E1B] font-bold">Diễn giả: Bà Nguyễn Thị Khuyên – Tổng Giám đốc KIPA Việt Hàn</p>
-                        <p class="text-xs sm:text-sm text-slate-600">Chia sẻ thực chiến từ góc nhìn doanh nghiệp về tư duy lập nghiệp, thái độ, kỷ luật và năng lực thích nghi trong bối cảnh hội nhập quốc tế.</p>
+                <!-- Step 03 -->
+                <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <span class="uyf-timeline-dot bg-emerald-600">03</span>
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Phần 03 • Trải nghiệm quốc tế</span>
+                        <h3 class="font-phudu text-lg font-extrabold text-[#081D36]">Giao lưu trực tiếp cùng Khách mời Hàn Quốc</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Khám phá văn hóa, môi trường giáo dục, tác phong học tập – làm việc và cơ hội học bổng thực tế tại Hàn Quốc qua góc nhìn người trong cuộc.
+                        </p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 uyf-border-emerald-accent border border-slate-200 shadow-sm flex gap-4">
-                    <div class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs h-fit shrink-0">15h25 – 15h45</div>
-                    <div class="space-y-1">
-                        <h3 class="font-bold text-sm sm:text-base text-[#081D36]">Phần 3: Góc nhìn thực tế từ Khách mời Hàn Quốc</h3>
-                        <p class="text-xs sm:text-sm text-slate-600">Giao lưu trực tiếp về văn hóa, môi trường giáo dục, tác phong học tập – làm việc tại Hàn Quốc và giải đáp thực tế từ người trong cuộc.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl p-4 sm:p-5 uyf-border-amber-accent border border-slate-200 shadow-sm flex gap-4">
-                    <div class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs h-fit shrink-0">15h45 – 16h00</div>
-                    <div class="space-y-1">
-                        <h3 class="font-bold text-sm sm:text-base text-[#081D36]">Giao lưu, Hỏi đáp 1-1 &amp; Bế mạc</h3>
-                        <p class="text-xs sm:text-sm text-slate-600">Hỏi đáp trực tiếp giữa diễn giả và học sinh; hướng dẫn quét mã QR nhóm Zalo tiếng Hàn miễn phí, điền phiếu khảo sát nhu cầu &amp; bế mạc chương trình.</p>
+                <!-- Step 04 -->
+                <div class="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <span class="uyf-timeline-dot bg-amber-500">04</span>
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Phần 04 • Kết nối &amp; Đặc quyền</span>
+                        <h3 class="font-phudu text-lg font-extrabold text-[#081D36]">Hỏi đáp trực tiếp, Quét QR nhận quà &amp; Tư vấn 1-1</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Giải đáp thắc mắc cá nhân ngay tại hội trường, quét mã QR tham gia nhóm Tiếng Hàn miễn phí, điền phiếu khảo sát nhu cầu và nhận cơ hội thưởng 5.000.000đ.
+                        </p>
                     </div>
                 </div>
             </div>
